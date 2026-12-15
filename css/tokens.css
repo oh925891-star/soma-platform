@@ -1,0 +1,262 @@
+:root {
+  color-scheme: light;
+
+  /* Progressive gradient interpolation tokens (non-empty preamble required before var) */
+  --in-oklab: ;
+  --in-oklch: ;
+
+  /* Surfaces: SOMA. Spatial Glass 3D Studio Canvas */
+  --canvas-top: #DCE5F8;
+  --canvas-bottom: #C9D9F3;
+  --canvas-light: #EFF5FF;
+  --bg-canvas: #DCE5F8;
+  --bg-surface: rgba(255, 255, 255, 0.86);
+  --bg-surface-subtle: rgba(236, 242, 254, 0.72);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.94);
+  --bg-media: #DCE8F8;
+  --bg-studio-hero: linear-gradient(135deg, #A9C4F7 0%, #CEE0FD 52%, #E2D9F8 100%);
+  --bg-studio-3d: linear-gradient(180deg, #E4EBFB 0%, #D7E3F9 52%, #C5D9F8 100%);
+  --bg-studio-center: #EFF5FF;
+  --bg-studio-mid: #DCE5F8;
+  --bg-studio-edge: #C9D9F3;
+
+  /* 3-Tier Spatial Glass Tokens */
+  --panel-bg: rgba(249, 251, 255, 0.94);
+  --panel-border: rgba(35, 61, 100, 0.10);
+  --border-subtle: rgba(140, 166, 214, 0.24);
+  --border-control: rgba(140, 166, 214, 0.44);
+  --border-control-strong: #64748B;
+  --glass-bg: rgba(255, 255, 255, 0.54);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.82);
+
+  /* Typography colors (WCAG AA+ on Spatial Pearl Blue & Frosted Glass) */
+  --ink: #14233D;
+  --ink-2: #293D5C;
+  --ink-3: #475D80;
+  --text-primary: #14233D;
+  --text-secondary: #293D5C;
+  --text-muted: #475D80;
+
+  /* Accent & Status */
+  --accent: #1764E8;
+  --accent-fill: #1764E8;
+  --accent-fill-hover: #1252C4;
+  --accent-ink: #1250BE;
+  --accent-sky: #0284C7;
+  --accent-sky-bright: #0EA5E9;
+  --accent-tint: rgba(23, 100, 232, 0.10);
+  --accent-tint-border: rgba(23, 100, 232, 0.24);
+  --nutrition: #00665B;
+  --status-ok: #00665B;
+  --status-ok-bg: #ECFDF5;
+  --status-warn: #B45309;
+  --status-warn-bg: #FFFBEB;
+  --status-err: #DC2626;
+  --status-err-bg: #FEF2F2;
+  --fault-ar: #E5484D;
+  --focus-ring: #1764E8;
+
+  /* Type scale (min 1.3x step, nothing under 13px) */
+  --font-sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --fs-label: 13px;
+  --lh-label: 20px;
+  --fs-body: 17px;
+  --lh-body: 28px;
+  --fs-h3: 23px;
+  --lh-h3: 32px;
+  --fs-h2: 30px;
+  --lh-h2: 40px;
+  --fs-h1: 40px;
+  --lh-h1: 48px;
+  --fs-display: 56px;
+  --lh-display: 64px;
+
+  /* Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64 */
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-48: 48px;
+  --sp-64: 64px;
+
+  /* Controls, content panels and floating studio tools */
+  --radius-input: 10px;
+  --radius-control: 12px;
+  --radius-group: 16px;
+  --radius-pill: 999px;
+  --radius-card: 22px;
+  --radius-media: 22px;
+  --radius-dialog: 24px;
+  --shadow-panel: 0 8px 24px rgba(25, 45, 80, 0.05);
+  --shadow-card: 0 5px 16px rgba(25, 45, 80, 0.04);
+  --shadow-card-hover: 0 8px 22px rgba(25, 45, 80, 0.07);
+  --shadow-glass: 0 5px 14px rgba(25, 45, 80, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --shadow-float: 0 10px 26px rgba(20, 35, 61, 0.12);
+  --shadow-primary: 0 5px 14px rgba(20, 91, 225, 0.20);
+  --shadow-selection: 0 1px 4px rgba(25, 45, 80, 0.08);
+
+  /* Spatial Glass v2: open studio stage + floating console (home dashboard) */
+  --studio-glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.58) 0%, rgba(240, 246, 255, 0.42) 100%);
+  --studio-glass-tile: rgba(255, 255, 255, 0.48);
+  --studio-glass-tile-hover: rgba(255, 255, 255, 0.72);
+  --studio-glass-active: rgba(255, 255, 255, 0.94);
+  --studio-glass-border: rgba(255, 255, 255, 0.84);
+  --studio-glass-border-strong: rgba(255, 255, 255, 0.96);
+  --studio-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --shadow-studio-stage: 0 22px 48px rgba(24, 52, 112, 0.14), 0 4px 12px rgba(24, 52, 112, 0.06);
+  --shadow-studio-dock: 0 14px 36px rgba(24, 52, 112, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --shadow-studio-pill: 0 6px 16px rgba(23, 82, 200, 0.13), inset 0 1px 0 #FFFFFF;
+
+  /* Motion */
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Shell layout */
+  --shell-header-h: 64px;
+  --shell-max-w: 1312px;
+  --shell-gutter: 64px;
+
+  accent-color: var(--accent-fill);
+  scrollbar-color: #B9C6DC #EDF2FA;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+    --bg-studio-hero: linear-gradient(135deg var(--in-oklab), #A9C4F7 0%, #CEE0FD 52%, #E2D9F8 100%);
+    --bg-studio-3d: linear-gradient(180deg var(--in-oklab), #E4EBFB 0%, #D7E3F9 52%, #C5D9F8 100%);
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: #EDF2FA;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #B9C6DC;
+    border-radius: 999px;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--canvas-top);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--canvas-top);
+  background-image:
+    radial-gradient(ellipse 68% 48% at 50% -6%, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(circle at 18% 44%, rgba(162, 198, 255, 0.34) 0%, rgba(162, 198, 255, 0) 56%),
+    radial-gradient(circle at 86% 74%, rgba(212, 206, 252, 0.24) 0%, rgba(212, 206, 252, 0) 52%),
+    linear-gradient(180deg, var(--canvas-top) 0%, #D3E0F6 50%, var(--canvas-bottom) 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, p, ul, ol, figure {
+  margin: 0;
+}
+
+a {
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink-2: #1C2F4D;
+    --text-secondary: #1C2F4D;
+    --ink-3: #33486B;
+    --text-muted: #33486B;
+    --border-control: #64748B;
+    --border-subtle: #94A3B8;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn-primary,
+  .btn-secondary,
+  .btn-tint,
+  .surface-panel,
+  .spatial-panel,
+  .glass-surface,
+  .spatial-glass,
+  .baro-nav-cluster,
+  .spatial-tile-btn,
+  .day-btn,
+  .hero-cta-btn,
+  .region-panel,
+  .region-btn,
+  .soma-glass-dock,
+  .soma-week-dock,
+  .today-fact-tile,
+  .demo-stage-frame,
+  .region-panel.soma-glass-drawer,
+  .setup-stage-frame,
+  .setup-briefing-dock,
+  .setup-console,
+  .setup-overlay-card,
+  .input-tile,
+  .reps-option span,
+  dialog,
+  input,
+  select,
+  textarea {
+    border: 1px solid ButtonText;
+  }
+  .baro-nav-link[aria-current="page"],
+  .region-btn[aria-pressed="true"],
+  .spatial-tile-btn[aria-pressed="true"],
+  .day-btn[aria-pressed="true"],
+  .reps-option input:checked + span,
+  /* Focused items keep the thicker :focus-visible outline instead */
+  :is(.input-tile, .drawer-ex-tab, .workout-mode-tabs .baro-tab)[aria-selected="true"]:not(:focus-visible),
+  .ex-option[aria-checked="true"]:not(:focus-visible) {
+    outline: 2px solid Highlight;
+  }
+}

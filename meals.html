@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#DCE5F8">
+  <link rel="icon" href="data:,">
+  <title>식사 기록 · SOMA.</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/meals.css">
+  <script src="js/meals-core/mfds-db.js" defer></script>
+  <script type="module" src="js/meals.js"></script>
+</head>
+<body>
+<div id="baro-header-host"></div><main id="main"><div class="meal-tools"><h1 class="visually-hidden">식사 기록</h1><nav class="food-nav spatial-glass" aria-label="식단"><a class="nav-tab" data-tab="capture" href="meals.html?tab=capture" >촬영</a><a class="nav-tab" data-tab="meal" href="meals.html" aria-current="page">분석</a><a class="nav-tab" data-tab="history" href="history.html" >기록</a></nav><div class="meal-actions"><button id="header-rate-badge" type="button" title="사진 분석 잔여 횟수" onclick="window.app.openRateLimitModal()">10/10</button><a id="header-goal-badge" href="profile.html"></a></div></div>  <!-- 숨겨진 파일 업로드 Input (식전 사진 & 식후 잔반 사진) -->
+  <input type="file" id="hidden-before-file-input" accept="image/*" style="display:none;"
+         onchange="if(this.files[0]) window.app.handleBeforePhotoUpload(this.files[0]); this.value='';" />
+  <input type="file" id="hidden-after-file-input" accept="image/*" style="display:none;"
+         onchange="if(this.files[0]) window.app.triggerLeftoverAnalysis(this.files[0]); this.value='';" />
+
+  <!-- ====================================================================
+       VIEW 1: 촬영 · 업로드 및 4단계 AI 분석 파이프라인 (Screen 1 & Screen 2)
+       ==================================================================== -->
+  <section id="view-capture" class="view-section">
+    <div class="capture-workspace">
+      <div class="floating-white-card" id="capture-left-card"></div>
+      <div class="capture-visual-stage" id="capture-right-stage"></div>
+    </div>
+    <div class="bottom-pipeline-bar" id="capture-pipeline-bar"></div>
+  </section>
+
+  <!-- ====================================================================
+       VIEW 2: 분석 완료 · 잔반 통합 단일 뷰포트 대시보드 (스크롤 없음)
+       ==================================================================== -->
+  <section id="view-meal" class="view-section active">
+    <div class="meal-split-layout">
+      <!-- 좌측 컬럼: 아침/점심/저녁 선택 바(좌측 상단) + 식사 사진 & 잔반 사진 박스(가로 배치) -->
+      <div class="meal-left-column">
+        <div class="meal-left-topbar" id="meal-slot-bar"></div>
+
+        <div class="meal-photos-row">
+          <div class="photo-stage-wrapper" id="meal-photo-stage">
+            <img id="meal-stage-photo" class="photo-stage-img" src="" alt="식단 분석 원본 사진" />
+
+            <!-- 화이트 리더 라인 SVG 오버레이 -->
+            <svg id="meal-leaders-svg" class="pin-leaders-svg"></svg>
+
+            <!-- 인터랙티브 핀 레이어 -->
+            <div id="meal-pins-layer" class="pins-layer"></div>
+          </div>
+
+          <!-- 잔반 사진 박스 (사진 추가하기 / 직접 입력하기 & 수동 그릇 격자 전환) -->
+          <div class="meal-leftover-box" id="meal-leftover-box"></div>
+        </div>
+      </div>
+
+      <!-- 우측 컬럼: 균형 잡힌 슬림 통합 정보 창 -->
+      <aside class="nutrition-side-panel" id="meal-right-dashboard"></aside>
+    </div>
+  </section>
+  <div class="modal-backdrop" id="rate-limit-modal">
+    <div class="modal-dialog">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:20px; font-weight:800; color:#191F28;">분석 요청 제한</h3>
+        <button onclick="window.app.closeRateLimitModal()" style="background:none; border:none; font-size:15px; font-weight:600; color:#8B95A1; cursor:pointer;">닫기</button>
+      </div>
+      <p style="font-size:14.5px; color:#4E5968; line-height:1.55;">
+        시간당 최대 <strong>10회</strong>까지 사진 분석이 가능하며, 메뉴 수정·중량 조절·기록 조회는 무제한입니다.
+      </p>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       모달 2: 식약처 식품영양성분DB Open API 실시간 검색 및 메뉴 수정/추가 모달
+       ==================================================================== -->
+  <div class="modal-backdrop" id="food-search-modal">
+    <div class="modal-dialog" style="max-width:540px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+        <div>
+          <h3 id="modal-mfds-title" style="font-size:20px; font-weight:800; color:#191F28;">식품 검색</h3>
+          <p id="modal-mfds-subtitle" style="font-size:13px; color:#8B95A1; margin-top:3px;"></p>
+        </div>
+        <button onclick="window.app.closeFoodSearchModal()" style="background:none; border:none; font-size:14.5px; font-weight:600; color:#8B95A1; cursor:pointer;">닫기</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="modal-mfds-query"
+               placeholder="음식명 검색 (예: 고등어구이, 비빔밥)"
+               oninput="window.app.onModalFoodQueryInput(this.value)"
+               onkeydown="if(event.key==='Enter'){ event.preventDefault(); window.app.executeModalMfdsSearch(this.value, 1); }"
+               style="flex:1; padding:11px 14px; border-radius:12px; border:1.5px solid #E5E8EB; background:#F9FAFB; font-size:14.5px; outline:none;" />
+        <button class="btn-primary-blue" id="btn-modal-mfds-search"
+                onclick="window.app.executeModalMfdsSearch(document.getElementById('modal-mfds-query').value, 1)"
+                style="padding:10px 18px; border-radius:12px; white-space:nowrap;">
+          검색
+        </button>
+      </div>
+      <div id="modal-mfds-status" style="font-size:12.5px; color:#8B95A1; min-height:16px;"></div>
+      <div id="modal-mfds-add-confirm" style="display:none; background:linear-gradient(145deg,#F7FAFF 0%,#EBF3FE 100%); border-radius:16px; padding:14px;"></div>
+      <div id="modal-mfds-results" style="display:flex; flex-direction:column; gap:8px; max-height:330px; overflow-y:auto;"></div>
+      <div id="modal-mfds-pagination" style="display:none; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid #F2F4F6; font-size:13px;"></div>
+      <details class="manual-food-entry" id="manual-food-entry">
+        <summary>목록에 없으면 직접 입력</summary>
+        <form id="manual-food-form" class="manual-food-form" novalidate onsubmit="event.preventDefault(); window.app.submitManualFood(this);">
+          <label class="manual-food-field manual-food-name">
+            <span>음식 이름</span>
+            <input id="manual-food-name" type="text" required maxlength="30" autocomplete="off" aria-describedby="manual-food-error">
+          </label>
+          <label class="manual-food-field">
+            <span>담은 양 (g)</span>
+            <input id="manual-food-grams" type="number" inputmode="numeric" required min="1" max="2000" step="1" aria-describedby="manual-food-error">
+          </label>
+          <label class="manual-food-field">
+            <span>열량 (kcal)</span>
+            <input id="manual-food-kcal" type="number" inputmode="numeric" required min="0" max="5000" step="1" aria-describedby="manual-food-error">
+          </label>
+          <p class="manual-food-error" id="manual-food-error" role="alert"></p>
+          <button type="submit" class="btn-primary-blue manual-food-submit" id="btn-manual-food-apply">이 음식으로 넣기</button>
+        </form>
+      </details>
+    </div>
+  </div>
+  <div class="celebration-overlay" id="celebration-overlay" onclick="if (event.target === this) window.app.hideCelebrationOverlay()">
+    <canvas id="celebration-fireworks-canvas" class="celebration-canvas"></canvas>
+    <div class="celebration-card" id="celebration-card" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- 글로벌 토스트 알림 -->
+  <div class="toast-notification" id="global-toast"></div>
+</main></body></html>

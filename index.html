@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#DCE5F8">
+  <title>홈 · SOMA.</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+      }
+    }
+  </script>
+  <script type="module" src="js/home.js"></script>
+</head>
+<body>
+  <!-- ECG 인트로: 세션 첫 방문에만 약 1.05초 재생. 숨기는 일은 아래 일반 스크립트와 CSS가 맡아,
+       모듈(three CDN)이 실패해도 화면을 막지 않는다. -->
+  <div class="soma-intro" id="soma-intro" role="presentation">
+    <div class="soma-intro-stage">
+      <p class="soma-intro-brand" aria-label="SOMA">SOMA</p>
+      <svg class="soma-intro-ecg" viewBox="0 0 800 140" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="soma-ecg-base" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0284C7" stop-opacity="0" />
+            <stop offset="18%" stop-color="#0284C7" stop-opacity="0.18" />
+            <stop offset="82%" stop-color="#0284C7" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#0284C7" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="soma-ecg-pulse" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+            <stop offset="16%" stop-color="#38BDF8" stop-opacity="0.88" />
+            <stop offset="48%" stop-color="#0EA5E9" stop-opacity="1" />
+            <stop offset="68%" stop-color="#2E6BF0" stop-opacity="1" />
+            <stop offset="88%" stop-color="#38BDF8" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+          </linearGradient>
+          <filter id="soma-ecg-glow" x="-15%" y="-40%" width="130%" height="180%">
+            <feGaussianBlur stdDeviation="3.2" />
+          </filter>
+        </defs>
+        <path class="soma-ecg-base" d="M 0 78 C 80 78, 170 78, 250 78 C 272 78, 280 65, 294 65 C 308 65, 314 78, 330 78 C 340 78, 344 90, 354 90 C 365 90, 374 18, 388 18 C 402 18, 410 114, 424 114 C 438 114, 444 78, 462 78 C 482 78, 492 58, 514 58 C 536 58, 544 78, 568 78 C 640 78, 720 78, 800 78" />
+        <path class="soma-ecg-glow" pathLength="100" filter="url(#soma-ecg-glow)" d="M 0 78 C 80 78, 170 78, 250 78 C 272 78, 280 65, 294 65 C 308 65, 314 78, 330 78 C 340 78, 344 90, 354 90 C 365 90, 374 18, 388 18 C 402 18, 410 114, 424 114 C 438 114, 444 78, 462 78 C 482 78, 492 58, 514 58 C 536 58, 544 78, 568 78 C 640 78, 720 78, 800 78" />
+        <path class="soma-ecg-pulse" pathLength="100" d="M 0 78 C 80 78, 170 78, 250 78 C 272 78, 280 65, 294 65 C 308 65, 314 78, 330 78 C 340 78, 344 90, 354 90 C 365 90, 374 18, 388 18 C 402 18, 410 114, 424 114 C 438 114, 444 78, 462 78 C 482 78, 492 58, 514 58 C 536 58, 544 78, 568 78 C 640 78, 720 78, 800 78" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var intro = document.getElementById('soma-intro');
+      if (!intro) return;
+      var seen = false;
+      try { seen = sessionStorage.getItem('soma.intro.seen') === '1'; } catch (e) {}
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var skip = /[?&]skipIntro=1(&|$)/.test(location.search);
+      var done = function () {
+        if (intro.hidden) return;
+        intro.hidden = true;
+        document.documentElement.dataset.introDone = '1';
+        document.dispatchEvent(new CustomEvent('soma:intro-done'));
+      };
+      if (seen || reduce || skip) { done(); return; }
+      try { sessionStorage.setItem('soma.intro.seen', '1'); } catch (e) {}
+      setTimeout(function () { intro.classList.add('is-done'); }, 860);
+      setTimeout(done, 1080);
+      setTimeout(done, 1250); /* 안전 폴백: 어떤 경우에도 1.25초 뒤에는 숨긴다 */
+    })();
+  </script>
+
+  <div class="baro-shell-wrap">
+    <div id="baro-header-host"></div>
+    <main class="home-main" id="main">
+      <section class="soma-hero" id="soma-hero" aria-labelledby="hero-title">
+        <div class="hero-canvas" id="hero-canvas" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-middle">
+            <div class="hero-copy">
+              <div class="hero-eyebrow">
+                <svg class="hero-eyebrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="7" r="3" fill="#ffffff" />
+                  <circle cx="7.5" cy="15.5" r="3" fill="#ffffff" fill-opacity="0.88" />
+                  <circle cx="16.5" cy="15.5" r="3" fill="#ffffff" fill-opacity="0.88" />
+                </svg>
+                <span>SOMA · BODY STUDIO</span>
+              </div>
+              <h1 class="hero-title" id="hero-title">
+                <span class="hero-line">Personalized</span>
+                <span class="hero-line">Body Studio</span>
+              </h1>
+              <p class="hero-subtitle">내 몸의 움직임을 이해하는 3D 근육 · 자세 · 식단 스튜디오</p>
+            </div>
+
+            <nav class="hero-features" aria-label="주요 기능 바로가기">
+              <ul class="hero-feature-list">
+                <li>
+                  <a class="hero-feature-link" href="workout.html">
+                    <span class="hero-feature-badge" aria-hidden="true">
+                      <svg viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="4.8" r="2" stroke="#ffffff" stroke-width="1.6" />
+                        <circle cx="5" cy="12.5" r="2" stroke="#ffffff" stroke-width="1.6" />
+                        <circle cx="13" cy="12.5" r="2" stroke="#ffffff" stroke-width="1.6" />
+                      </svg>
+                    </span>
+                    <span class="hero-feature-label">3D 근육 탐색</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="hero-feature-link" href="workout.html?tab=setup&amp;exercise=squat">
+                    <span class="hero-feature-badge" aria-hidden="true">
+                      <svg viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="9" r="5.5" stroke="#ffffff" stroke-width="1.6" />
+                        <circle cx="9" cy="9" r="2" fill="#ffffff" />
+                      </svg>
+                    </span>
+                    <span class="hero-feature-label">실시간 자세 코치</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="hero-feature-link" href="meals.html">
+                    <span class="hero-feature-badge" aria-hidden="true">
+                      <svg viewBox="0 0 18 18" fill="none">
+                        <path d="M3.5 9.5h11a5.5 5.5 0 0 1-11 0Z" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />
+                        <path d="M6.5 5.5c0-1 .8-1.5.8-2.3M11.5 5.5c0-1 .8-1.5.8-2.3" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="hero-feature-label">식사 영양 분석</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="hero-feature-link" href="history.html">
+                    <span class="hero-feature-badge" aria-hidden="true">
+                      <svg viewBox="0 0 18 18" fill="none">
+                        <rect x="3" y="4" width="12" height="11" rx="2.5" stroke="#ffffff" stroke-width="1.6" />
+                        <path d="M3 8h12M6.5 2.5v2.5M11.5 2.5v2.5" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="hero-feature-label">운동 · 식사 기록</span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+
+          <div class="hero-footer">
+            <p class="hero-hint" id="hero-hint">마우스를 움직여 3D 모델을 반응시켜 보세요</p>
+
+            <div class="hero-cta-wrap">
+              <div class="hero-cta-halo">
+                <button type="button" class="hero-cta-btn" id="hero-start-btn">
+                  <span>체험 시작하기</span>
+                  <span class="hero-cta-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-credit">SOMA · 3D BODY STUDIO</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="home-dashboard" id="dashboard">
+        <div class="home-grid home-studio-grid">
+          <section class="home-today" aria-labelledby="today-title">
+            <p class="today-meta" id="today-meta">오늘 기록을 불러오는 중이에요</p>
+            <h2 class="today-title" id="today-title" tabindex="-1">오늘의 자세 점검</h2>
+            <p class="today-task" id="today-task"></p>
+            <div class="today-actions">
+              <span class="soma-cta-halo"><a class="btn-primary" id="today-cta" href="workout.html?tab=setup&amp;exercise=squat">스쿼트 자세 코치 준비</a></span>
+              <a class="btn-tint soma-glass-btn soma-specular" data-specular href="workout.html"><span>3D 근육에서 운동 고르기</span></a>
+            </div>
+            <ul class="today-facts">
+              <li class="today-fact">
+                <a class="today-fact-tile soma-specular" id="recent-workout" data-kind="workout" data-specular href="report.html">
+                  <span class="today-fact-label">최근 운동</span>
+                  <span class="today-fact-value" id="recent-workout-text">기록이 아직 없어요</span>
+                  <span class="today-fact-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li class="today-fact">
+                <a class="today-fact-tile soma-specular" id="today-meal" data-kind="meal" data-specular href="meals.html">
+                  <span class="today-fact-label">오늘 식사</span>
+                  <span class="today-fact-value" id="today-meal-text">오늘 식사 기록이 아직 없어요</span>
+                  <span class="today-fact-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="home-demo" aria-label="AR 각도 분석 시연">
+            <div class="demo-stage-frame soma-specular" data-specular>
+              <div class="demo-stage media-frame" id="demo-stage">
+                <video id="demo-video" muted playsinline preload="auto" aria-label="자세 시연 영상"></video>
+                <canvas id="demo-canvas" aria-hidden="true"></canvas>
+                <div class="demo-controls">
+                  <button type="button" class="btn-secondary" id="demo-play" disabled>시연 재생</button>
+                  <p class="demo-readout tabular" id="demo-readout" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+            <div class="demo-chips" role="radiogroup" aria-label="시연 종목" id="demo-chips"></div>
+          </section>
+        </div>
+
+        <section class="week soma-week-dock soma-specular" data-specular aria-labelledby="week-title">
+          <div class="week-head">
+            <div class="week-head-left">
+              <h3 class="week-title" id="week-title">최근 7일 기록</h3>
+              <span class="week-summary tabular" id="week-summary"></span>
+            </div>
+            <p class="week-legend" aria-hidden="true">
+              <span><span class="day-mark" data-kind="workout"></span>운동</span>
+              <span><span class="day-mark" data-kind="meal"></span>식사</span>
+            </p>
+          </div>
+          <div class="week-strip" id="week-strip" role="group" aria-label="날짜 고르기"></div>
+          <div class="week-detail" id="week-detail" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+    <div id="baro-footer-host"></div>
+  </div>
+</body>
+</html>

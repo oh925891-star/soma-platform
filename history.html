@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#DCE5F8">
+  <link rel="icon" href="data:,">
+  <title>운동·식사 기록 · SOMA.</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/history.css">
+  <script type="module" src="js/history.js"></script>
+</head>
+<body>
+<div class="baro-shell-wrap">
+  <div id="baro-header-host"></div>
+
+  <main class="baro-main history-main" id="main">
+    <div class="history-head">
+      <nav class="food-nav spatial-glass" aria-label="식단"><a class="nav-tab" data-tab="capture" href="meals.html?tab=capture" >촬영</a><a class="nav-tab" data-tab="meal" href="meals.html" >분석</a><a class="nav-tab" data-tab="history" href="history.html" aria-current="page">기록</a></nav><h1 class="baro-page-title">식단 달력</h1>
+    </div>
+
+    <div class="history-grid">
+      <!-- 통합 월력 -->
+      <section class="cal-col spatial-panel" aria-labelledby="cal-month">
+        <div class="cal-head">
+          <h2 class="cal-month tabular" id="cal-month" aria-live="polite">2026년 12월</h2>
+          <div class="cal-nav">
+            <button type="button" class="btn-ghost" id="btn-prev-month" aria-label="이전 달">이전 달</button>
+            <button type="button" class="btn-ghost" id="btn-today">오늘</button>
+            <button type="button" class="btn-ghost" id="btn-next-month" aria-label="다음 달">다음 달</button>
+          </div>
+        </div>
+
+        <div class="cal-grid" role="grid" id="cal-grid" aria-labelledby="cal-month" aria-describedby="cal-legend">
+          <div class="cal-row cal-weekdays" role="row">
+            <span role="columnheader" class="cal-wd is-sun">일</span>
+            <span role="columnheader" class="cal-wd">월</span>
+            <span role="columnheader" class="cal-wd">화</span>
+            <span role="columnheader" class="cal-wd">수</span>
+            <span role="columnheader" class="cal-wd">목</span>
+            <span role="columnheader" class="cal-wd">금</span>
+            <span role="columnheader" class="cal-wd is-sat">토</span>
+          </div>
+          <div id="cal-body" class="cal-body"></div>
+        </div>
+
+        <p class="cal-legend" id="cal-legend">
+          <span><b class="lg-sets">2세트</b> 그날 마친 운동 세트</span>
+          <span><b>열량</b> kcal · 단백질 g</span>
+          <span><b class="lg-p">P</b> 단백질 목표 달성 <i id="protein-ref"></i></span>
+          <span><i class="lg-today" aria-hidden="true"></i> 오늘</span>
+          <span><i class="lg-sel" aria-hidden="true"></i> 선택한 날</span>
+        </p>
+      </section>
+
+      <!-- 선택일 상세 -->
+      <div class="day-stack"><section class="day-col spatial-panel" aria-labelledby="day-title">
+        <div class="day-head">
+          <h2 class="day-title" id="day-title"></h2>
+          <span id="day-count"></span>
+        </div>
+        <div class="day-summary" id="day-summary"></div>
+
+        <div class="day-block" id="block-workout">
+          <h3 class="block-title">운동</h3>
+          <ul class="day-list hairline-list" id="list-workout"></ul>
+        </div>
+
+        <div class="day-block" id="block-meal">
+          <h3 class="block-title">식사</h3>
+          <ul class="day-list hairline-list" id="list-meal"></ul>
+        </div>
+
+        <div class="day-block" id="block-weight">
+          <h3 class="block-title">체중</h3>
+          <p class="weight-line" id="weight-line"></p>
+        </div>
+
+        <p class="day-empty" id="day-empty" hidden></p>
+      </section>
+
+    <div class="day-actions"><button class="btn-tint" id="btn-add-weight">+ 체중 기록</button><button class="btn-primary" id="btn-stats">통계 보기</button></div></div></div><section id="diet-stats" hidden aria-label="식단 통계"></section>
+    <section class="trend spatial-panel" aria-labelledby="trend-title">
+      <div class="trend-head">
+        <h2 class="trend-title" id="trend-title">월간 추이</h2>
+        <div class="baro-tabs trend-tabs" role="tablist" aria-label="추이 항목">
+          <button type="button" class="baro-tab" role="tab" id="tt-posture" data-metric="posture" aria-selected="true" tabindex="0">자세 정확도 (%)</button>
+          <button type="button" class="baro-tab" role="tab" id="tt-protein" data-metric="protein" aria-selected="false" tabindex="-1">단백질 섭취 (g)</button>
+          <button type="button" class="baro-tab" role="tab" id="tt-weight" data-metric="weight" aria-selected="false" tabindex="-1">체중 (kg)</button>
+        </div>
+      </div>
+      <div class="trend-panel" role="tabpanel" id="trend-panel" aria-labelledby="tt-posture">
+        <p class="trend-note" id="trend-note"></p>
+        <div class="trend-chart" id="trend-chart">
+          <svg id="trend-svg" role="img" aria-labelledby="trend-svg-title"><title id="trend-svg-title"></title></svg>
+          <div class="trend-tip" id="trend-tip" hidden></div>
+        </div>
+        <details class="trend-table">
+          <summary>표로 보기</summary>
+          <table>
+            <thead><tr><th scope="col">날짜</th><th scope="col" id="trend-th">값</th></tr></thead>
+            <tbody id="trend-tbody"></tbody>
+          </table>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div id="baro-footer-host"></div>
+</div>
+
+<!-- 체중 기록 -->
+<dialog class="baro-dialog" id="weight-dialog" closedby="any" aria-labelledby="weight-title">
+  <form id="weight-form" novalidate>
+    <div class="baro-dialog-head">
+      <h2 class="baro-dialog-title" id="weight-title">체중 기록</h2>
+      <button type="button" class="btn-ghost" data-close>닫기</button>
+    </div>
+    <div class="baro-dialog-body weight-body">
+      <div class="field">
+        <label for="weight-date">날짜</label>
+        <input id="weight-date" type="date" required data-error="err-weight-date">
+        <span class="error-msg" id="err-weight-date">오늘이나 그 전 날짜를 골라 주세요</span>
+      </div>
+      <div class="field">
+        <label for="weight-kg">체중 (kg)</label>
+        <input id="weight-kg" class="tabular" type="number" inputmode="decimal" required min="30" max="200" step="0.1" data-error="err-weight-kg">
+        <span class="error-msg" id="err-weight-kg">체중은 30~200kg 사이로 입력해 주세요</span>
+      </div>
+    </div>
+    <div class="weight-steps"><button type="button" data-step="-0.5">-0.5 kg</button><button type="button" data-step="-0.1">-0.1 kg</button><button type="button" data-step="0.1">+0.1 kg</button><button type="button" data-step="0.5">+0.5 kg</button></div><div class="baro-dialog-foot"><button type="button" id="remove-weight" class="btn-ghost" hidden>체중 삭제</button>
+      <button type="button" class="btn-ghost" data-close>취소</button>
+      <button type="submit" class="btn-secondary">체중 저장하기</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 식사 상세 -->
+<dialog class="baro-dialog" id="meal-dialog" closedby="any" aria-labelledby="meal-dialog-title">
+  <div class="baro-dialog-head">
+    <h2 class="baro-dialog-title" id="meal-dialog-title">식사 상세</h2>
+    <button type="button" class="btn-ghost" data-close>닫기</button>
+  </div>
+  <div class="baro-dialog-body" id="meal-dialog-body"></div>
+  <div class="baro-dialog-foot">
+    <a class="btn-primary" id="edit-meal">분석에서 열기</a><p class="delete-note" id="delete-note" role="status" aria-live="polite"></p>
+    <button type="button" class="btn-secondary danger" id="btn-delete-meal">이 기록 지우기</button>
+  </div>
+</dialog>
+</body>
+</html>

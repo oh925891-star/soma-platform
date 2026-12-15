@@ -1,0 +1,10 @@
+﻿node_modules/
+.env
+key.env
+*.log
+.DS_Store
+Thumbs.db
+# 실행 중 쌓이는 개인 기록
+data/records.json
+# 작업 메모(로컬 경로 포함)
+HANDOFF.md

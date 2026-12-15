@@ -1,0 +1,408 @@
+.btn-primary,
+.btn-secondary,
+.btn-tint,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8);
+  min-height: 44px;
+  padding: 0 var(--sp-24);
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--m-in) var(--ease), border-color var(--m-in) var(--ease), box-shadow var(--m-in) var(--ease), transform var(--m-in) var(--ease);
+}
+
+.btn-primary {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background-color: var(--accent-fill);
+  color: #FFFFFF;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-fill-hover);
+  box-shadow: 0 6px 16px rgba(20, 91, 225, 0.24);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--m-press);
+}
+
+.btn-secondary {
+  border: 1px solid var(--border-control);
+  background-color: rgba(255, 255, 255, 0.68);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--accent-fill);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--accent-ink);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--m-press);
+}
+
+.btn-tint {
+  border: 1px solid var(--accent-tint-border);
+  background-color: var(--accent-tint);
+  color: var(--accent-ink);
+}
+
+.btn-tint:hover:not(:disabled) {
+  background-color: #E0ECFF;
+  border-color: #A9C7FF;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.btn-tint:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--m-press);
+}
+
+.btn-ghost {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  padding-inline: var(--sp-12);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--text-primary);
+  background: rgba(20, 29, 48, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:hover:not(:disabled),
+  .btn-primary:active:not(:disabled),
+  .btn-secondary:hover:not(:disabled),
+  .btn-secondary:active:not(:disabled),
+  .btn-tint:hover:not(:disabled),
+  .btn-tint:active:not(:disabled),
+  .baro-profile-link:hover {
+    transform: none;
+  }
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-tint:disabled,
+.btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-height: 44px;
+  padding-inline: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 3-Tier Spatial Glass Surfaces (Panel + Floating Glass Controls) */
+.spatial-panel,
+.surface-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  box-shadow: var(--shadow-panel);
+}
+
+.spatial-glass,
+.glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .spatial-glass,
+  .glass-surface {
+    background: rgba(242, 247, 255, 0.94);
+  }
+}
+
+.media-frame {
+  position: relative;
+  background-color: var(--bg-media);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: var(--radius-media);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.hairline-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hairline-list > li {
+  border-bottom: 1px solid var(--border-subtle);
+  padding-block: var(--sp-16);
+}
+
+/* Segmented tabs */
+.baro-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-group);
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  width: 100%;
+}
+
+.baro-tab {
+  position: relative;
+  flex: 1;
+  min-height: 40px;
+  padding: 0 var(--sp-16);
+  background: none;
+  border: none;
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--m-out) var(--ease), background-color var(--m-out) var(--ease), box-shadow var(--m-out) var(--ease);
+}
+
+.baro-tab:hover {
+  color: var(--text-primary);
+}
+
+.baro-tab[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-selection);
+}
+
+/* Accessible fields & :user-invalid validation */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+
+.field label {
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.field .hint {
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--text-muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-input);
+  border: 1px solid rgba(140, 166, 214, 0.42);
+  background-color: rgba(255, 255, 255, 0.82);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.4;
+  transition: border-color var(--m-out) var(--ease), background-color var(--m-out) var(--ease);
+}
+
+.field :is(input, select, textarea):hover:not(:disabled) {
+  border-color: var(--border-control-strong);
+}
+
+.field :is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--status-err);
+  background-color: rgba(220, 38, 38, 0.06);
+}
+
+.field .error-msg {
+  display: none;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--status-err);
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.field :is(:user-invalid, .user-invalid-fallback) + .error-msg {
+  display: flex;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.status-badge[data-tone="ok"] { color: var(--status-ok); }
+.status-badge[data-tone="warn"] { color: var(--status-warn); }
+.status-badge[data-tone="err"] { color: var(--status-err); }
+.status-badge[data-tone="accent"] { color: var(--accent-ink); }
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.baro-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 76px;
+  z-index: 60;
+  max-width: 380px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-control);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: var(--shadow-float);
+}
+
+/* SOMA Spatial Glass v2 utilities (opt-in, base classes above stay untouched) */
+.soma-cta-halo {
+  display: inline-flex;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid var(--studio-glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 26px rgba(23, 82, 200, 0.14), var(--studio-glass-rim);
+}
+
+/* End stop is #1F6FEF, not #2478F5: white 15px label needs 4.5:1 (4.59 vs 4.13) */
+.soma-cta-halo .btn-primary {
+  background: linear-gradient(135deg, #1764E8 0%, #1F6FEF 100%);
+  box-shadow: 0 8px 20px rgba(23, 100, 232, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.soma-cta-halo .btn-primary:hover:not(:disabled) {
+  box-shadow: 0 12px 26px rgba(23, 100, 232, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transform: translateY(-2px);
+}
+
+.soma-cta-halo .btn-primary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+.soma-glass-btn {
+  background: var(--studio-glass-tile);
+  border-color: var(--studio-glass-border);
+  color: var(--accent-ink);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 6px 18px rgba(24, 52, 110, 0.08), var(--studio-glass-rim);
+}
+
+.soma-glass-btn:hover:not(:disabled) {
+  background: var(--studio-glass-tile-hover);
+  border-color: var(--studio-glass-border-strong);
+}
+
+/* Pointer light. Never add overflow: hidden here, it would clip focus outlines. */
+.soma-specular {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Content sits above the light so the white glow never washes out text contrast */
+.soma-specular > * {
+  position: relative;
+  z-index: 3;
+}
+
+.soma-specular::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .soma-specular::after {
+    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.56), rgba(162, 204, 255, 0.16) 44%, transparent 72%);
+    transition: opacity 220ms var(--ease);
+  }
+  .soma-specular:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soma-specular::after {
+    display: none;
+  }
+  .soma-cta-halo .btn-primary:hover:not(:disabled),
+  .soma-cta-halo .btn-primary:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Doubled selectors: home.css loads later and would otherwise win */
+@supports not (backdrop-filter: blur(1px)) {
+  .soma-cta-halo,
+  .soma-glass-btn.soma-glass-btn,
+  .soma-week-dock.soma-week-dock,
+  .demo-stage-frame.demo-stage-frame,
+  .today-fact-tile.today-fact-tile {
+    background: rgba(242, 247, 255, 0.94);
+  }
+}

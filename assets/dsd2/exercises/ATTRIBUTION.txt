@@ -1,0 +1,3 @@
+Exercise demonstration GIFs (180x180) in this folder are © Gym visual — https://gymvisual.com/
+Obtained via https://github.com/hasaneyldrm/exercises-dataset for local non-commercial classroom demo only.
+Excluded from git and public deployment via .gitignore.

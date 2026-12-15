@@ -1,0 +1,508 @@
+{
+  "license": "Mesh & macrodetail morphs derived from MakeHuman/MPFB2 via naver/anny data/mpfb2 (CC0 1.0)",
+  "nBody": 13348,
+  "nRender": 14485,
+  "nTris": 26692,
+  "nUnivSlots": 36,
+  "nHeightSlots": 8,
+  "neutralHeightM": 1.8373259999999902,
+  "heightRange": {
+    "maleMin": 1.3639059479737625,
+    "maleMax": 2.4534941082820296,
+    "femaleMin": 1.2228900293121114,
+    "femaleMax": 2.312235466320999
+  },
+  "offsets": {
+    "basePos": {
+      "byteOffset": 0,
+      "byteLength": 160176
+    },
+    "renderToBody": {
+      "byteOffset": 160176,
+      "byteLength": 28970
+    },
+    "renderUV": {
+      "byteOffset": 189148,
+      "byteLength": 115880
+    },
+    "indices": {
+      "byteOffset": 305028,
+      "byteLength": 160152
+    },
+    "innerInset": {
+      "byteOffset": 465180,
+      "byteLength": 53392
+    },
+    "morphDeltas": {
+      "byteOffset": 518572,
+      "byteLength": 3523872
+    }
+  },
+  "slots": [
+    {
+      "name": "univ:male-young-minmuscle-minweight",
+      "scale": 0.000002738018904591762
+    },
+    {
+      "name": "univ:male-young-minmuscle-averageweight",
+      "scale": 0.000002281258545130847
+    },
+    {
+      "name": "univ:male-young-minmuscle-maxweight",
+      "scale": 0.0000033076976141407342
+    },
+    {
+      "name": "univ:male-young-averagemuscle-minweight",
+      "scale": 0.0000022873621229671832
+    },
+    {
+      "name": "univ:male-young-averagemuscle-averageweight",
+      "scale": 0.000002281258545130847
+    },
+    {
+      "name": "univ:male-young-averagemuscle-maxweight",
+      "scale": 0.0000023316140286482317
+    },
+    {
+      "name": "univ:male-young-maxmuscle-minweight",
+      "scale": 0.0000023036389368790517
+    },
+    {
+      "name": "univ:male-young-maxmuscle-averageweight",
+      "scale": 0.000002289905602521527
+    },
+    {
+      "name": "univ:male-young-maxmuscle-maxweight",
+      "scale": 0.0000035487940547398393
+    },
+    {
+      "name": "univ:male-old-minmuscle-minweight",
+      "scale": 0.0000023300880773439943
+    },
+    {
+      "name": "univ:male-old-minmuscle-averageweight",
+      "scale": 0.000002323984499507658
+    },
+    {
+      "name": "univ:male-old-minmuscle-maxweight",
+      "scale": 0.0000034429965833576104
+    },
+    {
+      "name": "univ:male-old-averagemuscle-minweight",
+      "scale": 0.000002323984499507658
+    },
+    {
+      "name": "univ:male-old-averagemuscle-averageweight",
+      "scale": 0.000002323984499507658
+    },
+    {
+      "name": "univ:male-old-averagemuscle-maxweight",
+      "scale": 0.000002323984499507658
+    },
+    {
+      "name": "univ:male-old-maxmuscle-minweight",
+      "scale": 0.0000023422956877778957
+    },
+    {
+      "name": "univ:male-old-maxmuscle-averageweight",
+      "scale": 0.000002323984499507658
+    },
+    {
+      "name": "univ:male-old-maxmuscle-maxweight",
+      "scale": 0.0000030381176587183175
+    },
+    {
+      "name": "univ:female-young-minmuscle-minweight",
+      "scale": 0.0000021713920976512655
+    },
+    {
+      "name": "univ:female-young-minmuscle-averageweight",
+      "scale": 0.000002281258545130847
+    },
+    {
+      "name": "univ:female-young-minmuscle-maxweight",
+      "scale": 0.0000029836929717229654
+    },
+    {
+      "name": "univ:female-young-averagemuscle-minweight",
+      "scale": 0.0000024155399860976167
+    },
+    {
+      "name": "univ:female-young-averagemuscle-averageweight",
+      "scale": 0.000002281258545130847
+    },
+    {
+      "name": "univ:female-young-averagemuscle-maxweight",
+      "scale": 0.0000023977374482621248
+    },
+    {
+      "name": "univ:female-young-maxmuscle-minweight",
+      "scale": 0.0000023265277516813877
+    },
+    {
+      "name": "univ:female-young-maxmuscle-averageweight",
+      "scale": 0.000002281258545130847
+    },
+    {
+      "name": "univ:female-young-maxmuscle-maxweight",
+      "scale": 0.0000029282509838581216
+    },
+    {
+      "name": "univ:female-old-minmuscle-minweight",
+      "scale": 0.0000027359845302333933
+    },
+    {
+      "name": "univ:female-old-minmuscle-averageweight",
+      "scale": 0.0000027359845302333933
+    },
+    {
+      "name": "univ:female-old-minmuscle-maxweight",
+      "scale": 0.000004085920045987533
+    },
+    {
+      "name": "univ:female-old-averagemuscle-minweight",
+      "scale": 0.000002782779460707557
+    },
+    {
+      "name": "univ:female-old-averagemuscle-averageweight",
+      "scale": 0.0000027359845302333933
+    },
+    {
+      "name": "univ:female-old-averagemuscle-maxweight",
+      "scale": 0.0000027359845302333933
+    },
+    {
+      "name": "univ:female-old-maxmuscle-minweight",
+      "scale": 0.0000027359845302333933
+    },
+    {
+      "name": "univ:female-old-maxmuscle-averageweight",
+      "scale": 0.0000027359845302333933
+    },
+    {
+      "name": "univ:female-old-maxmuscle-maxweight",
+      "scale": 0.000003228349965365292
+    },
+    {
+      "name": "height:male-young-minheight",
+      "scale": 0.000016588336268069997
+    },
+    {
+      "name": "height:male-young-maxheight",
+      "scale": 0.000016588336268069997
+    },
+    {
+      "name": "height:male-old-minheight",
+      "scale": 0.000016588336268069997
+    },
+    {
+      "name": "height:male-old-maxheight",
+      "scale": 0.000016588336268069997
+    },
+    {
+      "name": "height:female-young-minheight",
+      "scale": 0.000016588336268069997
+    },
+    {
+      "name": "height:female-young-maxheight",
+      "scale": 0.000016588336268069997
+    },
+    {
+      "name": "height:female-old-minheight",
+      "scale": 0.000016588336268069997
+    },
+    {
+      "name": "height:female-old-maxheight",
+      "scale": 0.000016563921047202195
+    }
+  ],
+  "joints": {
+    "head": [
+      0,
+      1.5165579999999999,
+      0.0198
+    ],
+    "neck": [
+      0,
+      1.4080879999999998,
+      0.010530000000000001
+    ],
+    "pelvis": [
+      0,
+      0.8917479999999999,
+      0.018170000000000002
+    ],
+    "spine1": [
+      0,
+      1.2519179999999999,
+      -0.0034000000000000002
+    ],
+    "spine2": [
+      0,
+      1.098728,
+      0.029670000000000002
+    ],
+    "spine3": [
+      0,
+      1.005728,
+      0.01858
+    ],
+    "spine4": [
+      0,
+      0.9377479999999999,
+      -0.0059
+    ],
+    "lClavicle": [
+      0.026555000000000002,
+      1.3381979999999998,
+      0.07315
+    ],
+    "rClavicle": [
+      -0.026555000000000002,
+      1.3381979999999998,
+      0.07315
+    ],
+    "lShoulder": [
+      0.167715,
+      1.343643,
+      0.01833
+    ],
+    "rShoulder": [
+      -0.167715,
+      1.343643,
+      0.01833
+    ],
+    "lElbow": [
+      0.31149000000000004,
+      1.169833,
+      0.016285
+    ],
+    "rElbow": [
+      -0.31149000000000004,
+      1.169833,
+      0.016285
+    ],
+    "lHand": [
+      0.429325,
+      1.0661079999999998,
+      0.178285
+    ],
+    "rHand": [
+      -0.429325,
+      1.0661079999999998,
+      0.178285
+    ],
+    "lHip": [
+      0.110365,
+      0.8676779999999998,
+      0.01478
+    ],
+    "rHip": [
+      -0.110365,
+      0.8676779999999998,
+      0.01478
+    ],
+    "lKnee": [
+      0.158115,
+      0.44958299999999984,
+      0.03575
+    ],
+    "rKnee": [
+      -0.158115,
+      0.44958299999999984,
+      0.03575
+    ],
+    "lAnkle": [
+      0.21962,
+      0.07427799999999984,
+      0.00281
+    ],
+    "rAnkle": [
+      -0.21962,
+      0.07427799999999984,
+      0.00281
+    ]
+  },
+  "hotspotBindings": {
+    "chest": 10698,
+    "shoulders": 1421,
+    "biceps": 1749,
+    "triceps": 10485,
+    "abs": 4351,
+    "back": 10625,
+    "glutes": 10866,
+    "quads": 11122,
+    "hamstrings": 11094,
+    "calves": 11345
+  },
+  "calibrationSamples": [
+    {
+      "gender": 0,
+      "weight": -0.4,
+      "heightM": 1.9086984146852046,
+      "massKg": 68.71046635275665,
+      "bmi": 18.86028584651019
+    },
+    {
+      "gender": 0,
+      "weight": 0,
+      "heightM": 1.9086991583462805,
+      "massKg": 73.87469600357657,
+      "bmi": 20.27779567954499
+    },
+    {
+      "gender": 0,
+      "weight": 0.5,
+      "heightM": 1.9087000876897946,
+      "massKg": 80.75676647913937,
+      "bmi": 22.166827132057723
+    },
+    {
+      "gender": 0,
+      "weight": 1,
+      "heightM": 1.9086995924590155,
+      "massKg": 87.9457192382471,
+      "bmi": 24.140126604554638
+    },
+    {
+      "gender": 0,
+      "weight": 1.5,
+      "heightM": 1.9086990973446518,
+      "massKg": 95.63260510754806,
+      "bmi": 26.25010532068554
+    },
+    {
+      "gender": 0,
+      "weight": 2,
+      "heightM": 1.9086986019974574,
+      "massKg": 103.81825536336197,
+      "bmi": 28.496991679219196
+    },
+    {
+      "gender": 0,
+      "weight": 2.5,
+      "heightM": 1.9086982262087986,
+      "massKg": 112.50349194418145,
+      "bmi": 30.88100763212069
+    },
+    {
+      "gender": 0,
+      "weight": 3,
+      "heightM": 1.9086977312108502,
+      "massKg": 121.68914181394264,
+      "bmi": 33.40238779514125
+    },
+    {
+      "gender": 0.5,
+      "weight": -0.4,
+      "heightM": 1.8373273057640631,
+      "massKg": 56.98017966623868,
+      "bmi": 16.879157104431336
+    },
+    {
+      "gender": 0.5,
+      "weight": 0,
+      "heightM": 1.8373267112892222,
+      "massKg": 62.754874664025934,
+      "bmi": 18.589798771729253
+    },
+    {
+      "gender": 0.5,
+      "weight": 0.5,
+      "heightM": 1.8373259384370044,
+      "massKg": 70.61291410812015,
+      "bmi": 20.917593658084176
+    },
+    {
+      "gender": 0.5,
+      "weight": 1,
+      "heightM": 1.8373245960810891,
+      "massKg": 78.023803627275,
+      "bmi": 23.112947898284695
+    },
+    {
+      "gender": 0.5,
+      "weight": 1.5,
+      "heightM": 1.837323253725117,
+      "massKg": 85.86607350142135,
+      "bmi": 25.43609630326063
+    },
+    {
+      "gender": 0.5,
+      "weight": 2,
+      "heightM": 1.8373219113691448,
+      "massKg": 94.13037740423218,
+      "bmi": 27.884270768071733
+    },
+    {
+      "gender": 0.5,
+      "weight": 2.5,
+      "heightM": 1.837320449803883,
+      "massKg": 102.80736192086952,
+      "bmi": 30.454705023696953
+    },
+    {
+      "gender": 0.5,
+      "weight": 3,
+      "heightM": 1.837319107447911,
+      "massKg": 111.88768737750542,
+      "bmi": 33.144625348698995
+    },
+    {
+      "gender": 1,
+      "weight": -0.4,
+      "heightM": 1.767481974005932,
+      "massKg": 47.048400049344814,
+      "bmi": 15.060343333439599
+    },
+    {
+      "gender": 1,
+      "weight": 0,
+      "heightM": 1.767480690323282,
+      "massKg": 53.26125738424908,
+      "bmi": 17.049123602072513
+    },
+    {
+      "gender": 1,
+      "weight": 0.5,
+      "heightM": 1.7674792942998465,
+      "massKg": 62.07309815017859,
+      "bmi": 19.869857499821254
+    },
+    {
+      "gender": 1,
+      "weight": 1,
+      "heightM": 1.7674794994236436,
+      "massKg": 70.04399702713587,
+      "bmi": 22.421370256711477
+    },
+    {
+      "gender": 1,
+      "weight": 1.5,
+      "heightM": 1.767479585338151,
+      "massKg": 78.5561275790802,
+      "bmi": 25.14613565627767
+    },
+    {
+      "gender": 1,
+      "weight": 2,
+      "heightM": 1.7674797904037405,
+      "massKg": 87.60265362898696,
+      "bmi": 28.041958899092833
+    },
+    {
+      "gender": 1,
+      "weight": 2.5,
+      "heightM": 1.7674801146495156,
+      "massKg": 97.17674603530122,
+      "bmi": 31.106652659103627
+    },
+    {
+      "gender": 1,
+      "weight": 3,
+      "heightM": 1.7674802005058154,
+      "massKg": 107.27156512031463,
+      "bmi": 34.33803999780369
+    }
+  ]
+}

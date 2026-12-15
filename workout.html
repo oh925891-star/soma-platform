@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#DCE5F8">
+  <title>운동 · SOMA.</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/workout.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+      }
+    }
+  </script>
+  <script type="module" src="js/workout.js"></script>
+</head>
+<body class="is-workout-3d">
+  <div class="baro-shell-wrap">
+    <div id="baro-header-host"></div>
+    <main class="baro-main workout-main" id="main">
+      <div class="workout-head">
+        <div class="workout-head-left">
+          <h1 class="baro-page-title" id="workout-title">3D 근육으로 운동 고르기</h1>
+          <div class="baro-tabs workout-mode-tabs" role="tablist" aria-label="운동 화면 단계">
+            <button type="button" class="baro-tab" role="tab" id="mode-tab-explore" aria-selected="true">3D 근육 탐색</button>
+            <button type="button" class="baro-tab" role="tab" id="mode-tab-setup" aria-selected="false" tabindex="-1">자세 코치 준비</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 모드 A: 풀스크린 3D 근육 탐색 -->
+      <section class="workout-panel workout-panel-explore" id="panel-explore" role="tabpanel" aria-labelledby="mode-tab-explore">
+        <div class="studio" id="studio">
+          <div class="studio-canvas" id="stage-host"></div>
+          <div class="hotspot-layer" id="hotspot-layer"></div>
+          <p class="studio-status" id="studio-status" role="status">3D 인체 모델 불러오는 중...</p>
+          <div class="studio-fallback" id="studio-fallback" hidden>
+            <p class="studio-fallback-text" id="studio-fallback-text">이 기기에서는 3D 화면을 열 수 없어요. 아래 목록에서 부위를 고르세요.</p>
+            <div class="region-grid" id="fallback-regions"></div>
+          </div>
+        </div>
+
+        <!-- 좌측 하단 플로팅 글래스 프로필 요약 -->
+        <a class="body-summary-chip spatial-glass" id="body-summary-chip" href="profile.html" aria-label="내 신체 정보 수정">
+          <span id="body-summary-text">내 신체 정보</span>
+          <span aria-hidden="true">✎</span>
+        </a>
+
+        <!-- 우측 하단 플로팅 글래스 컨트롤 -->
+        <div class="studio-bar spatial-glass" id="studio-bar" hidden>
+          <div class="studio-bar-actions">
+            <button type="button" class="studio-action-btn" id="flip-view">뒷모습 보기</button>
+            <button type="button" class="studio-action-btn" id="reset-view" disabled>전신 보기</button>
+          </div>
+          <span class="studio-bar-sep" aria-hidden="true"></span>
+          <div class="muscle-control">
+            <label for="muscle-range">근육량</label>
+            <input type="range" id="muscle-range" min="0" max="100" step="1" value="50" aria-describedby="muscle-value">
+            <output id="muscle-value" for="muscle-range" class="tabular">50%</output>
+            <button type="button" class="btn-link muscle-save-btn" id="muscle-save" hidden>프로필 저장</button>
+          </div>
+        </div>
+
+        <!-- 하단 중앙 플로팅 10부위 필 바 -->
+        <div class="bottom-pills-wrap spatial-glass" id="bottom-pills-wrap">
+          <div class="region-picker" role="group" aria-label="근육 부위 10곳">
+            <div class="quick-pills" id="region-list"></div>
+          </div>
+        </div>
+
+        <!-- 우측 플로팅 글래스 부위 드로어 (선택 시 열림) -->
+        <aside class="region-panel soma-glass-drawer soma-specular" id="region-panel" data-specular aria-labelledby="region-name" aria-hidden="true" inert>
+          <div class="panel-head">
+            <div>
+              <h2 class="region-name" id="region-name">부위를 고르세요</h2>
+              <p class="region-anatomy" id="region-anatomy">3D 인체의 빛나는 점이나 하단 부위 버튼을 눌러 보세요.</p>
+            </div>
+            <button type="button" class="drawer-close" id="drawer-close" aria-label="부위 패널 닫기">✕</button>
+          </div>
+          <div class="drawer-ex-tabs" id="drawer-ex-tabs" role="tablist" aria-label="추천 운동 고르기" hidden></div>
+          <div class="region-detail scroller" id="region-detail">
+            <p class="region-desc" id="region-desc" hidden></p>
+            <ul class="exercise-list" id="exercise-list" hidden></ul>
+          </div>
+          <div class="drawer-cta-slot" id="drawer-cta-slot" hidden></div>
+        </aside>
+      </section>
+
+      <!-- 모드 B: 자세 코치 준비 — 3D 근육 탐색과 같은 유리 공간. 흐린 영상 방 + 카메라 창 + 오른쪽 유리 드로어 -->
+      <section class="workout-panel workout-panel-setup" id="panel-setup" role="tabpanel" aria-labelledby="mode-tab-setup" hidden>
+        <!-- 방: 같은 영상을 작게 그려 크게 늘린 흐린 배경(영상이 없으면 스튜디오 그라데이션) -->
+        <div class="setup-room" aria-hidden="true">
+          <canvas class="setup-room-feed" id="setup-room-feed" width="96" height="54"></canvas>
+        </div>
+
+        <div class="setup-stage-col">
+          <div class="setup-stage-fit">
+            <div class="setup-stage-frame soma-specular" data-specular>
+              <div class="setup-stage media-frame" id="setup-stage">
+                <div class="setup-feed" id="setup-feed">
+                  <video id="setup-video" playsinline muted preload="auto" aria-label="자세 확인 화면"></video>
+                  <canvas id="setup-camrot" aria-hidden="true"></canvas>
+                  <canvas id="setup-trace" aria-hidden="true" hidden></canvas>
+                </div>
+                <canvas id="setup-ghost" aria-hidden="true" hidden></canvas>
+                <!-- 무대 표시: 받침대(③ 거리) · 머리·발 꺾쇠(② 전신) · 방향 화살표(① 몸통) · 내 발목 빛 점 -->
+                <svg class="setup-marks" id="setup-marks" data-phase="idle" aria-hidden="true" focusable="false">
+                  <defs>
+                    <radialGradient id="setup-podium-glass" cx="50%" cy="38%" r="62%">
+                      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.92"/>
+                      <stop offset="0.62" stop-color="#F2F7FF" stop-opacity="0.62"/>
+                      <stop offset="1" stop-color="#DCE8FB" stop-opacity="0.40"/>
+                    </radialGradient>
+                    <radialGradient id="setup-podium-good" cx="50%" cy="38%" r="62%">
+                      <stop offset="0" stop-color="#ECFDF5" stop-opacity="0.94"/>
+                      <stop offset="0.62" stop-color="#A7F3D0" stop-opacity="0.62"/>
+                      <stop offset="1" stop-color="#34D399" stop-opacity="0.42"/>
+                    </radialGradient>
+                  </defs>
+                  <g class="mk mk-dist" data-mk="dist">
+                    <ellipse class="mk-podium-shadow"/>
+                    <ellipse class="mk-podium mk-podium-base"/>
+                    <ellipse class="mk-podium mk-podium-lit"/>
+                    <ellipse class="mk-podium-rim"/>
+                    <ellipse class="mk-ripple"/>
+                  </g>
+                  <g class="mk mk-view" data-mk="view">
+                    <path class="mk-under mk-arrow-under"/>
+                    <path class="mk-line mk-arrow"/>
+                  </g>
+                  <g class="mk mk-full" data-mk="full">
+                    <path class="mk-under mk-bracket-under"/>
+                    <path class="mk-line mk-bracket"/>
+                  </g>
+                  <g class="mk-me">
+                    <path class="mk-move-under"/>
+                    <path class="mk-move"/>
+                    <circle class="mk-ankle" r="5.5"/>
+                    <circle class="mk-ankle" r="5.5"/>
+                  </g>
+                </svg>
+                <span class="setup-dist-tag" id="setup-dist-tag" aria-hidden="true" hidden>약 2m</span>
+                <span class="setup-spot" id="setup-spot" aria-hidden="true" hidden>서야 할 자리</span>
+                <p class="setup-chip" id="setup-chip" aria-hidden="true" hidden></p>
+                <div class="setup-overlay" id="setup-overlay">
+                  <div class="setup-overlay-card">
+                    <p class="setup-overlay-title" id="setup-overlay-title"></p>
+                    <p class="setup-overlay-text" id="setup-overlay-text"></p>
+                    <div class="setup-overlay-actions" id="setup-overlay-actions"></div>
+                  </div>
+                </div>
+                <div class="phone-pane" id="phone-pane" hidden>
+                  <div class="phone-card">
+                    <div class="phone-pane-code">
+                      <svg class="phone-qr" id="phone-qr" viewBox="0 0 29 29" role="img" aria-label="폰으로 읽는 연결 QR 코드"></svg>
+                      <p class="phone-room">방 번호 <b class="tabular" id="phone-room">······</b></p>
+                    </div>
+                    <div class="phone-pane-text">
+                      <div class="phone-pane-head">
+                        <p class="phone-pane-title">폰 카메라 연결</p>
+                        <p class="status-badge" id="phone-status" data-tone="accent" role="status">연결 준비 중</p>
+                      </div>
+                      <p>폰 카메라로 QR을 읽거나, 폰에서 <a id="phone-open-link" href="phone.html">phone.html</a>을 열고 방 번호를 넣으세요.</p>
+                      <p class="pl-place" id="pl-place" hidden><span id="pl-place-text"></span> <button type="button" class="btn-link pl-clear" id="pl-place-clear">기억 지우기</button></p>
+                      <div class="phone-pane-actions">
+                        <button type="button" class="btn-secondary phone-ctl-btn" id="pl-rot">화면 돌리기</button>
+                        <button type="button" class="btn-secondary phone-ctl-btn" id="setup-relink">폰 연결 다시 하기</button>
+                        <span class="pl-rotv" id="pl-rotv" aria-live="polite"></span>
+                      </div>
+                      <p class="relink-note" id="relink-note" role="status"></p>
+                    </div>
+                    <details class="phone-dist-details" id="phone-dist-details">
+                      <summary>폰 높이별 거리 보기 (추정값)</summary>
+                      <div class="phone-dist-scroll">
+                        <table>
+                          <caption class="visually-hidden">폰 높이와 렌즈 화각별 권장 거리 추정값</caption>
+                          <thead>
+                            <tr><th scope="col">폰 높이</th><th scope="col">세로 초광각</th><th scope="col">가로 초광각</th><th scope="col">세로 기본</th><th scope="col">가로 기본</th></tr>
+                          </thead>
+                          <tbody>
+                            <tr><th scope="row">1m</th><td>0.7m</td><td>1.0m</td><td>1.5m</td><td>2.1m</td></tr>
+                            <tr><th scope="row">45cm</th><td>1.1m</td><td>1.5m</td><td>2.4m</td><td>3.2m</td></tr>
+                            <tr><th scope="row">바닥</th><td>1.4m</td><td>1.9m</td><td>3.1m</td><td>4.1m</td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 카메라 창 아래 유리 안내 막대: 상태 문구(라이브 영역)는 여기 하나만 -->
+          <div class="setup-guide" id="setup-guide" data-state="idle">
+            <span class="setup-guide-icon" aria-hidden="true">
+              <span class="setup-guide-num" id="setup-guide-num"></span>
+              <svg class="setup-guide-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            </span>
+            <div class="setup-guide-copy">
+              <span class="setup-guide-kicker" id="setup-guide-kicker" aria-hidden="true"></span>
+              <p class="setup-status" id="setup-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- 창 아래 유리 막대(창·안내 막대와 한 세로 열): 영상 조작 + 입력 방식 4개 + 폰 조작 -->
+          <div class="setup-dock spatial-glass" id="setup-dock">
+            <button type="button" class="setup-dock-btn" id="setup-dock-action" data-act="pause" hidden>
+              <svg class="dock-ic dock-ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.4"/><rect x="13.5" y="5" width="4" height="14" rx="1.4"/></svg>
+              <svg class="dock-ic dock-ic-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.2v4.2h4.2"/></svg>
+              <svg class="dock-ic dock-ic-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.8 8.2 12 4l4.2 4.2"/><path d="M4 14v3.5A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg>
+              <span class="visually-hidden" id="setup-dock-action-label">일시정지</span>
+            </button>
+            <div class="baro-tabs input-tabs" role="tablist" aria-label="입력 방식" id="input-tabs">
+              <button type="button" class="baro-tab input-tile" role="tab" id="input-demo" data-input="demo" aria-selected="true">
+                <svg class="input-tile-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg>
+                <span class="input-tile-label">시연 영상</span>
+              </button>
+              <button type="button" class="baro-tab input-tile" role="tab" id="input-webcam" data-input="webcam" aria-selected="false" tabindex="-1">
+                <svg class="input-tile-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="7"/><circle cx="12" cy="10" r="2.6"/><path d="M8 21h8M12 17v4"/></svg>
+                <span class="input-tile-label">웹캠</span>
+              </button>
+              <button type="button" class="baro-tab input-tile" role="tab" id="input-file" data-input="file" aria-selected="false" tabindex="-1">
+                <svg class="input-tile-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.8 8.2 12 4l4.2 4.2"/><path d="M4 14v3.5A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5V14"/></svg>
+                <span class="input-tile-label">영상 업로드</span>
+              </button>
+              <button type="button" class="baro-tab input-tile" role="tab" id="input-phone" data-input="phone" aria-selected="false" tabindex="-1">
+                <svg class="input-tile-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10 7h1.5v1.5H10zM13 10.5h1M10 12h1M11 18.2h2"/></svg>
+                <span class="input-tile-label">폰 카메라</span>
+              </button>
+            </div>
+            <div class="setup-phone-bar" id="setup-phone-bar" role="group" aria-label="폰 카메라 조작" hidden>
+              <button type="button" class="setup-dock-btn setup-stage-pill" id="setup-live-rot" title="화면 돌리기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.2v4.2h-4.2"/><rect x="9.5" y="8.5" width="5" height="7" rx="1.2"/></svg>
+                <span class="visually-hidden">화면 돌리기</span>
+              </button>
+              <button type="button" class="setup-dock-btn setup-stage-pill" id="setup-live-relink" title="연결 다시 하기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+                <span class="visually-hidden">연결 다시 하기</span>
+              </button>
+              <button type="button" class="setup-dock-btn setup-stage-pill" id="setup-live-qr" title="QR 보기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>
+                <span class="visually-hidden">QR 보기</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <input type="file" id="setup-file" accept="video/*" class="visually-hidden" tabindex="-1">
+
+        <!-- 오른쪽 유리 드로어: 탐색 드로어와 같은 자리·폭·재질, 늘 열려 있다 -->
+        <aside class="setup-panel setup-console soma-glass-drawer soma-specular" data-specular aria-labelledby="setup-ex-name">
+          <div class="setup-console-head">
+            <p class="setup-task" id="setup-task" hidden></p>
+            <h2 class="setup-ex-name" id="setup-ex-name">맨몸 스쿼트</h2>
+            <div class="setup-muscles" id="setup-muscles" role="group" aria-label="주요 자극 근육"></div>
+          </div>
+          <!-- 가운데 영역: 높이가 모자라면 이 부분만 세로로 스크롤된다(시작 버튼은 늘 보인다) -->
+          <div class="setup-console-body">
+            <div class="ex-switch" role="radiogroup" aria-label="자세 코치 종목" id="ex-switch"></div>
+
+            <div class="setup-checks-block">
+              <p class="setup-checks-label" id="setup-checks-label">실시간 자리 확인</p>
+              <ul class="setup-checks" id="setup-checks" role="list" aria-labelledby="setup-checks-label">
+                <li class="setup-ck" data-k="view" tabindex="0">
+                  <span class="ck-glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="21" rx="12" ry="4.5" stroke-opacity=".45"/><path d="M8.5 21h15M11.5 18.6 8.5 21l3 2.4M20.5 18.6l3 2.4-3 2.4"/><circle cx="16" cy="9" r="3.2"/></svg></span>
+                  <div class="ck-copy">
+                    <strong class="ck-title">몸통이 보여요</strong>
+                    <span class="ck-sub">받침대 화살표 방향으로 서 주세요</span>
+                  </div>
+                  <span class="ck-dot" aria-hidden="true"></span>
+                  <span class="ck-state visually-hidden">대기</span>
+                </li>
+                <li class="setup-ck" data-k="full" tabindex="0">
+                  <span class="ck-glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9V5h4M24 9V5h-4M8 23v4h4M24 23v4h-4"/><path d="M16 9.5v13M12.5 13h7" stroke-opacity=".5"/></svg></span>
+                  <div class="ck-copy">
+                    <strong class="ck-title">전신</strong>
+                    <span class="ck-sub">어깨부터 발끝까지 화면 안에</span>
+                  </div>
+                  <span class="ck-dot" aria-hidden="true"></span>
+                  <span class="ck-state visually-hidden">대기</span>
+                </li>
+                <li class="setup-ck" data-k="dist" tabindex="0">
+                  <span class="ck-glyph" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="20" rx="12.5" ry="5"/><ellipse cx="16" cy="20" rx="6" ry="2.2" stroke-opacity=".45"/><path d="M16 6v8M13 11l3 3 3-3"/></svg></span>
+                  <div class="ck-copy">
+                    <strong class="ck-title">거리 약 2m</strong>
+                    <span class="ck-sub">받침대 위에 서기</span>
+                  </div>
+                  <span class="ck-dot" aria-hidden="true"></span>
+                  <span class="ck-state visually-hidden">대기</span>
+                </li>
+              </ul>
+            </div>
+
+            <fieldset class="reps-field">
+              <legend>목표 횟수</legend>
+              <div class="reps-options" id="reps-options">
+                <label class="reps-option"><input type="radio" name="reps" value="3"><span><strong class="reps-num">3회</strong><em class="reps-sub">체험</em></span></label>
+                <label class="reps-option"><input type="radio" name="reps" value="10" checked><span><strong class="reps-num">10회</strong><em class="reps-sub">기본</em></span></label>
+                <label class="reps-option"><input type="radio" name="reps" value="15"><span><strong class="reps-num">15회</strong><em class="reps-sub">집중</em></span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="setup-cta">
+            <div class="soma-cta-halo setup-cta-halo">
+              <a class="btn-primary" id="coach-start" href="coach.html" aria-disabled="true" aria-describedby="coach-start-note">자세 코치 시작하기</a>
+            </div>
+            <a class="setup-skip-link" id="coach-skip" href="coach.html">자리 확인 건너뛰고 바로 시작 →</a>
+            <p class="setup-cta-note" id="coach-start-note"></p>
+            <!-- 헤더의 "3D 근육 탐색" 탭과 같은 일이라 화면에서는 숨긴다(스크립트 연결은 유지) -->
+            <a class="btn-link" id="back-explore" href="workout.html?tab=explore" hidden>3D 근육에서 다른 운동 고르기</a>
+          </div>
+        </aside>
+
+        <!-- 이전 브리핑(촬영 방향 상면도·자세 포인트): 받침대 화살표가 대신한다. 스크립트가 쓰는 자리라 숨겨서 남긴다 -->
+        <div class="setup-briefing-dock" hidden>
+          <svg class="setup-stand-ic" id="setup-stand-ic" viewBox="0 0 120 64" role="img" aria-label="카메라 기준 서는 방향 안내"></svg>
+          <span class="setup-view-pill" id="setup-view-badge">옆모습</span>
+          <p class="setup-row-text" id="setup-view"></p>
+          <p class="setup-angle-chip" id="setup-target-angle"></p>
+          <ol class="setup-cues" id="setup-cues"></ol>
+        </div>
+      </section>
+    </main>
+    <div id="baro-footer-host"></div>
+  </div>
+</body>
+</html>

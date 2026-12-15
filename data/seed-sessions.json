@@ -1,0 +1,407 @@
+[
+  {
+    "sessionId": "seed-squat-20261214",
+    "exercise": "squat",
+    "exerciseName": "스쿼트",
+    "mode": "demo",
+    "endedAt": "2026-12-14T09:15:00.000Z",
+    "dateKey": "2026-12-14",
+    "view": "옆모습",
+    "totalReps": 3,
+    "goodReps": 2,
+    "faultReps": 1,
+    "heldReps": 0,
+    "avgScore": 84,
+    "faults": [
+      { "id": "depth", "label": "깊이 부족", "count": 1 }
+    ],
+    "nextTask": {
+      "exercise": "squat",
+      "title": "앉는 깊이 95°까지 확보하기",
+      "cue": "맨몸 스쿼트 10회 × 2세트 · 첫 회차부터 발목과 고관절을 충분히 접어 주세요"
+    },
+    "reps": [
+      {
+        "index": 1,
+        "startSec": 0.4,
+        "endSec": 2.9,
+        "minAngle": 116,
+        "peakAngle": 170,
+        "targetAngle": 95,
+        "status": "fault",
+        "side": null,
+        "faultLabel": "깊이 부족",
+        "samples": [
+          { "t": 0.0, "angle": 170 },
+          { "t": 0.6, "angle": 144 },
+          { "t": 1.2, "angle": 116 },
+          { "t": 1.9, "angle": 148 },
+          { "t": 2.5, "angle": 170 }
+        ]
+      },
+      {
+        "index": 2,
+        "startSec": 3.1,
+        "endSec": 5.7,
+        "minAngle": 93,
+        "peakAngle": 171,
+        "targetAngle": 95,
+        "status": "good",
+        "side": null,
+        "faultLabel": null,
+        "samples": [
+          { "t": 0.0, "angle": 171 },
+          { "t": 0.7, "angle": 132 },
+          { "t": 1.3, "angle": 93 },
+          { "t": 2.0, "angle": 135 },
+          { "t": 2.6, "angle": 171 }
+        ]
+      },
+      {
+        "index": 3,
+        "startSec": 5.9,
+        "endSec": 8.6,
+        "minAngle": 90,
+        "peakAngle": 170,
+        "targetAngle": 95,
+        "status": "good",
+        "side": null,
+        "faultLabel": null,
+        "samples": [
+          { "t": 0.0, "angle": 170 },
+          { "t": 0.7, "angle": 128 },
+          { "t": 1.4, "angle": 90 },
+          { "t": 2.1, "angle": 134 },
+          { "t": 2.7, "angle": 170 }
+        ]
+      }
+    ]
+  },
+  {
+    "sessionId": "seed-side-lunge-20261213",
+    "exercise": "side-lunge",
+    "exerciseName": "사이드 런지",
+    "mode": "demo",
+    "endedAt": "2026-12-13T11:20:00.000Z",
+    "dateKey": "2026-12-13",
+    "view": "정면",
+    "totalReps": 4,
+    "goodReps": 3,
+    "faultReps": 1,
+    "heldReps": 0,
+    "avgScore": 86,
+    "repSides": ["L", "R", "L", "R"],
+    "faults": [
+      { "id": "valgus", "label": "무릎 안쪽 모임", "count": 1 }
+    ],
+    "nextTask": {
+      "exercise": "side-lunge",
+      "title": "오른쪽 내디딜 때 무릎 정렬 유지",
+      "cue": "사이드 런지 좌우 8회 · 무릎이 엄지발가락 안쪽으로 모이지 않게 열어 주세요"
+    },
+    "reps": [
+      {
+        "index": 1,
+        "startSec": 0.3,
+        "endSec": 2.8,
+        "minAngle": 98,
+        "peakAngle": 172,
+        "targetAngle": 100,
+        "status": "good",
+        "side": "L",
+        "faultLabel": null,
+        "samples": [
+          { "t": 0.0, "angle": 172 },
+          { "t": 0.7, "angle": 134 },
+          { "t": 1.3, "angle": 98 },
+          { "t": 2.0, "angle": 138 },
+          { "t": 2.5, "angle": 172 }
+        ]
+      },
+      {
+        "index": 2,
+        "startSec": 3.0,
+        "endSec": 5.5,
+        "minAngle": 114,
+        "peakAngle": 172,
+        "targetAngle": 100,
+        "status": "fault",
+        "side": "R",
+        "faultLabel": "무릎 안쪽 모임",
+        "samples": [
+          { "t": 0.0, "angle": 172 },
+          { "t": 0.7, "angle": 140 },
+          { "t": 1.3, "angle": 114 },
+          { "t": 1.9, "angle": 145 },
+          { "t": 2.5, "angle": 172 }
+        ]
+      },
+      {
+        "index": 3,
+        "startSec": 5.7,
+        "endSec": 8.2,
+        "minAngle": 96,
+        "peakAngle": 173,
+        "targetAngle": 100,
+        "status": "good",
+        "side": "L",
+        "faultLabel": null,
+        "samples": [
+          { "t": 0.0, "angle": 173 },
+          { "t": 0.6, "angle": 130 },
+          { "t": 1.2, "angle": 96 },
+          { "t": 1.9, "angle": 136 },
+          { "t": 2.5, "angle": 173 }
+        ]
+      },
+      {
+        "index": 4,
+        "startSec": 8.4,
+        "endSec": 10.9,
+        "minAngle": 99,
+        "peakAngle": 172,
+        "targetAngle": 100,
+        "status": "good",
+        "side": "R",
+        "faultLabel": null,
+        "samples": [
+          { "t": 0.0, "angle": 172 },
+          { "t": 0.6, "angle": 135 },
+          { "t": 1.3, "angle": 99 },
+          { "t": 1.9, "angle": 140 },
+          { "t": 2.5, "angle": 172 }
+        ]
+      }
+    ]
+  },
+  {
+    "sessionId": "seed-good-morning-20261212",
+    "exercise": "good-morning",
+    "exerciseName": "굿모닝",
+    "mode": "demo",
+    "endedAt": "2026-12-12T10:05:00.000Z",
+    "dateKey": "2026-12-12",
+    "view": "옆모습",
+    "totalReps": 3,
+    "goodReps": 3,
+    "faultReps": 0,
+    "heldReps": 0,
+    "avgScore": 93,
+    "faults": [],
+    "nextTask": {
+      "exercise": "good-morning",
+      "title": "고관절 접힘 리듬 유지하며 횟수 늘리기",
+      "cue": "굿모닝 10회 × 2세트 · 무릎 150° 이상 유지한 채 엉덩이만 뒤로 밀어 주세요"
+    },
+    "reps": [
+      {
+        "index": 1,
+        "startSec": 0.4,
+        "endSec": 2.9,
+        "minAngle": 112,
+        "peakAngle": 171,
+        "targetAngle": 110,
+        "status": "good",
+        "side": null,
+        "faultLabel": null,
+        "samples": [
+          { "t": 0.0, "angle": 171 },
+          { "t": 0.7, "angle": 142 },
+          { "t": 1.3, "angle": 112 },
+          { "t": 2.0, "angle": 145 },
+          { "t": 2.5, "angle": 171 }
+        ]
+      },
+      {
+        "index": 2,
+        "startSec": 3.1,
+        "endSec": 5.6,
+        "minAngle": 109,
+        "peakAngle": 170,
+        "targetAngle": 110,
+        "status": "good",
+        "side": null,
+        "faultLabel": null,
+        "samples": [
+          { "t": 0.0, "angle": 170 },
+          { "t": 0.7, "angle": 138 },
+          { "t": 1.3, "angle": 109 },
+          { "t": 2.0, "angle": 142 },
+          { "t": 2.5, "angle": 170 }
+        ]
+      },
+      {
+        "index": 3,
+        "startSec": 5.8,
+        "endSec": 8.4,
+        "minAngle": 110,
+        "peakAngle": 172,
+        "targetAngle": 110,
+        "status": "good",
+        "side": null,
+        "faultLabel": null,
+        "samples": [
+          { "t": 0.0, "angle": 172 },
+          { "t": 0.7, "angle": 140 },
+          { "t": 1.4, "angle": 110 },
+          { "t": 2.0, "angle": 143 },
+          { "t": 2.6, "angle": 172 }
+        ]
+      }
+    ]
+  },
+  {
+    "sessionId": "seed-jumping-jack-20261210",
+    "exercise": "jumping-jack",
+    "exerciseName": "점핑잭",
+    "mode": "demo",
+    "endedAt": "2026-12-10T08:45:00.000Z",
+    "dateKey": "2026-12-10",
+    "view": "정면",
+    "totalReps": 3,
+    "goodReps": 3,
+    "faultReps": 0,
+    "heldReps": 0,
+    "avgScore": 95,
+    "faults": [],
+    "nextTask": {
+      "exercise": "jumping-jack",
+      "title": "일정한 착지 리듬으로 20회 도전",
+      "cue": "점핑잭 20회 × 2세트 · 양팔을 머리 위로 끝까지 벌려 호흡을 맞춰 보세요"
+    },
+    "reps": [
+      {
+        "index": 1,
+        "startSec": 0.2,
+        "endSec": 1.5,
+        "minAngle": 24,
+        "peakAngle": 158,
+        "targetAngle": 155,
+        "status": "good",
+        "side": null,
+        "faultLabel": null,
+        "samples": [
+          { "t": 0.0, "angle": 24 },
+          { "t": 0.35, "angle": 98 },
+          { "t": 0.65, "angle": 158 },
+          { "t": 1.0, "angle": 92 },
+          { "t": 1.3, "angle": 26 }
+        ]
+      },
+      {
+        "index": 2,
+        "startSec": 1.6,
+        "endSec": 2.9,
+        "minAngle": 22,
+        "peakAngle": 161,
+        "targetAngle": 155,
+        "status": "good",
+        "side": null,
+        "faultLabel": null,
+        "samples": [
+          { "t": 0.0, "angle": 22 },
+          { "t": 0.35, "angle": 102 },
+          { "t": 0.65, "angle": 161 },
+          { "t": 1.0, "angle": 95 },
+          { "t": 1.3, "angle": 24 }
+        ]
+      },
+      {
+        "index": 3,
+        "startSec": 3.0,
+        "endSec": 4.3,
+        "minAngle": 25,
+        "peakAngle": 159,
+        "targetAngle": 155,
+        "status": "good",
+        "side": null,
+        "faultLabel": null,
+        "samples": [
+          { "t": 0.0, "angle": 25 },
+          { "t": 0.35, "angle": 96 },
+          { "t": 0.65, "angle": 159 },
+          { "t": 1.0, "angle": 90 },
+          { "t": 1.3, "angle": 25 }
+        ]
+      }
+    ]
+  },
+  {
+    "sessionId": "seed-squat-20261208",
+    "exercise": "squat",
+    "exerciseName": "스쿼트",
+    "mode": "demo",
+    "endedAt": "2026-12-08T09:10:00.000Z",
+    "dateKey": "2026-12-08",
+    "view": "옆모습",
+    "totalReps": 3,
+    "goodReps": 1,
+    "faultReps": 2,
+    "heldReps": 0,
+    "avgScore": 74,
+    "faults": [
+      { "id": "depth", "label": "깊이 부족", "count": 2 }
+    ],
+    "nextTask": {
+      "exercise": "squat",
+      "title": "무릎 각도 100° 이하까지 앉기",
+      "cue": "맨몸 스쿼트 10회 · 천천히 2초간 내려가 깊이 기준선을 확인하세요"
+    },
+    "reps": [
+      {
+        "index": 1,
+        "startSec": 0.4,
+        "endSec": 2.8,
+        "minAngle": 122,
+        "peakAngle": 170,
+        "targetAngle": 95,
+        "status": "fault",
+        "side": null,
+        "faultLabel": "깊이 부족",
+        "samples": [
+          { "t": 0.0, "angle": 170 },
+          { "t": 0.6, "angle": 148 },
+          { "t": 1.2, "angle": 122 },
+          { "t": 1.8, "angle": 150 },
+          { "t": 2.4, "angle": 170 }
+        ]
+      },
+      {
+        "index": 2,
+        "startSec": 3.0,
+        "endSec": 5.5,
+        "minAngle": 118,
+        "peakAngle": 170,
+        "targetAngle": 95,
+        "status": "fault",
+        "side": null,
+        "faultLabel": "깊이 부족",
+        "samples": [
+          { "t": 0.0, "angle": 170 },
+          { "t": 0.6, "angle": 142 },
+          { "t": 1.2, "angle": 118 },
+          { "t": 1.8, "angle": 146 },
+          { "t": 2.5, "angle": 170 }
+        ]
+      },
+      {
+        "index": 3,
+        "startSec": 5.7,
+        "endSec": 8.4,
+        "minAngle": 97,
+        "peakAngle": 171,
+        "targetAngle": 95,
+        "status": "good",
+        "side": null,
+        "faultLabel": null,
+        "samples": [
+          { "t": 0.0, "angle": 171 },
+          { "t": 0.7, "angle": 134 },
+          { "t": 1.3, "angle": 97 },
+          { "t": 2.0, "angle": 136 },
+          { "t": 2.7, "angle": 171 }
+        ]
+      }
+    ]
+  }
+]

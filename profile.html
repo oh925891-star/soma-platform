@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#DCE5F8">
+  <link rel="icon" href="data:,">
+  <title>프로필 · SOMA.</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <script type="module" src="js/profile.js"></script>
+</head>
+<body>
+<div class="baro-shell-wrap">
+  <div id="baro-header-host"></div>
+
+  <main class="baro-main profile-main" id="main">
+    <div class="profile-head">
+      <h1 class="baro-page-title">프로필과 목표</h1>
+      <div class="baro-tabs profile-tabs" role="tablist" aria-label="프로필 항목">
+      <button type="button" class="baro-tab" role="tab" id="tab-body" aria-selected="true" tabindex="0">신체·목표</button>
+      <button type="button" class="baro-tab" role="tab" id="tab-device" aria-selected="false" tabindex="-1">운동·카메라·음성</button>
+    </div><div class="save-cluster"><a href="meals.html">분석으로 돌아가기</a>
+        <span class="status-badge" id="save-status" data-tone="ok" role="status" aria-live="polite">저장됨 · 전체 적용 중</span>
+        <button type="submit" form="profile-form" class="btn-primary" id="btn-save">변경 저장하기</button>
+      </div>
+    </div>
+
+    
+    <p class="tab-notice" id="tab-notice" role="status" aria-live="polite"></p>
+
+    <form id="profile-form" novalidate>
+      <!-- 신체·목표 -->
+      <section class="profile-grid" role="tabpanel" id="panel-body" aria-labelledby="tab-body">
+        <div class="form-col spatial-panel">
+          <fieldset class="form-group">
+            <legend class="group-title">신체 정보</legend>
+            <div class="form-cols">
+              <div class="field">
+                <label for="f-name">이름</label>
+                <input id="f-name" name="name" type="text" required minlength="1" maxlength="20" autocomplete="name" data-error="err-name">
+                <span class="error-msg" id="err-name">이름을 1~20자로 입력해 주세요</span>
+              </div>
+              <div class="field">
+                <span class="field-label" id="lbl-gender">성별</span>
+                <div class="seg" role="radiogroup" aria-labelledby="lbl-gender">
+                  <label class="seg-option"><input type="radio" name="gender" value="female"><span>여성</span></label>
+                  <label class="seg-option"><input type="radio" name="gender" value="male"><span>남성</span></label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-age">나이 (세)</label>
+                <input id="f-age" name="age" class="tabular" type="number" inputmode="numeric" required min="10" max="100" step="1" data-error="err-age">
+                <span class="error-msg" id="err-age">나이는 10~100세 사이로 입력해 주세요</span>
+              </div>
+              <div class="field">
+                <label for="f-height">키 (cm)</label>
+                <input id="f-height" name="heightCm" class="tabular" type="number" inputmode="decimal" required min="120" max="230" step="0.1" data-error="err-height">
+                <span class="error-msg" id="err-height">키는 120~230cm 사이로 입력해 주세요</span>
+              </div>
+              <div class="field">
+                <label for="f-weight">체중 (kg)</label>
+                <input id="f-weight" name="weightKg" class="tabular" type="number" inputmode="decimal" required min="30" max="200" step="0.1" data-error="err-weight" aria-describedby="hint-weight">
+                <span class="error-msg" id="err-weight">체중은 30~200kg 사이로 입력해 주세요</span>
+                <span class="hint" id="hint-weight">저장하면 오늘 체중 기록에도 남아요.</span>
+              </div>
+              <div class="field">
+                <label for="f-activity">활동량</label>
+                <select id="f-activity" name="activityLevel">
+                  <option value="sedentary">앉아서 생활 (거의 안 움직임)</option>
+                  <option value="light">가벼운 활동 (주 1~3회 운동)</option>
+                  <option value="moderate">보통 활동 (주 3~5회 운동)</option>
+                  <option value="active">활동적 (주 6~7회 운동)</option>
+                  <option value="very_active">매우 활동적 (고강도 매일)</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+
+          <fieldset class="form-group">
+            <legend class="group-title">식단 목표</legend>
+            <div class="form-cols">
+              <div class="field">
+                <span class="field-label" id="lbl-goal">목표 선택</span>
+                <div class="seg" role="radiogroup" aria-labelledby="lbl-goal">
+                  <label class="seg-option"><input type="radio" name="goalType" value="lose"><span>체중 감량<small>체지방 감소와 근손실 방지</small></span></label>
+                  <label class="seg-option"><input type="radio" name="goalType" value="maintain"><span>체중 유지<small>현재 체중을 안정적으로</small></span></label>
+                  <label class="seg-option"><input type="radio" name="goalType" value="gain"><span>근육 생성<small>체중 증가와 근성장</small></span></label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-delta">월 목표 변화량 (kg)</label>
+                <input id="f-delta" name="monthlyDeltaKg" class="tabular" type="number" inputmode="decimal" required min="0.5" max="6" step="0.5" data-error="err-delta" aria-describedby="hint-delta">
+                <span class="error-msg" id="err-delta">월 목표 변화량은 0.5~6kg 사이, 0.5kg 단위로 입력해 주세요</span>
+                <span class="hint" id="hint-delta"></span>
+              </div>
+              <div class="field">
+                <label for="f-largest">가장 많이 먹는 식사</label>
+                <select id="f-largest" name="largestMeal">
+                  <option value="breakfast">아침</option>
+                  <option value="lunch">점심</option>
+                  <option value="dinner">저녁</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="preview-col spatial-panel" aria-labelledby="preview-title">
+          <section class="daily-goals">
+            <h2 class="preview-title" id="preview-title">하루 목표</h2>
+            <div class="goal-pair">
+              <div>하루 섭취 칼로리<strong><span id="pv-kcal"></span> kcal</strong></div>
+              <div>하루 목표 단백질<strong id="daily-protein"></strong></div>
+            </div>
+            <p id="pv-goal"></p>
+          </section>
+          <dl class="measure-row">
+            <div><dt>기초대사량</dt><dd id="pv-bmr"></dd></div>
+            <div><dt>유지 열량</dt><dd id="pv-tdee"></dd></div>
+            <div><dt>현재 BMI</dt><dd id="pv-bmi"></dd></div>
+          </dl>
+          <dl class="measure-row split-row">
+            <div><dt id="pv-l-breakfast"></dt><dd id="pv-breakfast"></dd></div>
+            <div><dt id="pv-l-lunch"></dt><dd id="pv-lunch"></dd></div>
+            <div><dt id="pv-l-dinner"></dt><dd id="pv-dinner"></dd></div>
+          </dl>
+          <div class="goal-macros"><strong>영양소 배분</strong><span id="pv-carb"></span><span id="pv-protein"></span><span id="pv-fat"></span></div>
+          <details class="basis">
+            <summary>계산 근거</summary>
+            <p class="basis-text" id="pv-basis"></p>
+            <p class="basis-text" id="pv-protein-basis"></p>
+          </details>
+<button type="submit" class="btn-primary" id="apply-goal">이 목표로 설정하기</button>
+          <p class="preview-note" id="pv-note"></p>
+        </aside>
+      </section>
+
+      <!-- 카메라·음성 설정 -->
+      <section class="profile-grid" role="tabpanel" id="panel-device" aria-labelledby="tab-device" hidden>
+        <div class="form-col spatial-panel">
+          <fieldset class="form-group">
+            <legend class="group-title">운동</legend>
+            <div class="form-cols">
+              <div class="field">
+                <span class="field-label" id="lbl-exp">운동 경험</span>
+                <div class="seg" role="radiogroup" aria-labelledby="lbl-exp">
+                  <label class="seg-option"><input type="radio" name="experience" value="beginner"><span>처음 해요</span></label>
+                  <label class="seg-option"><input type="radio" name="experience" value="experienced"><span>경험 있어요</span></label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-workout-goal">운동 목표</label>
+                <select id="f-workout-goal" name="workoutGoal">
+                  <option value="posture">바른 자세 익히기</option>
+                  <option value="strength">하체 근력 키우기</option>
+                  <option value="fatloss">체지방 줄이기</option>
+                  <option value="mobility">유연성·가동 범위 늘리기</option>
+                </select>
+              </div>
+              <div class="field field-wide">
+                <label for="f-muscle">3D 근육량 기본치 <output id="out-muscle" for="f-muscle" class="tabular">50%</output></label>
+                <input id="f-muscle" name="muscleLevel" type="range" min="0" max="100" step="5" aria-describedby="hint-muscle">
+                <span class="hint" id="hint-muscle">운동 화면의 3D 인체가 이 근육량으로 시작해요.</span>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="form-group">
+            <legend class="group-title">카메라</legend>
+            <div class="field">
+              <label for="f-camera">기본 카메라</label>
+              <select id="f-camera" name="cameraDevice" aria-describedby="hint-camera">
+                <option value="default">기기 기본 카메라</option>
+              </select>
+              <span class="hint" id="hint-camera">카메라 이름은 자세 코치에서 카메라를 한 번 허용한 뒤 보여요.</span>
+            </div>
+          </fieldset>
+          <fieldset class="form-group">
+            <legend class="group-title">음성</legend>
+            <label class="switch-row" for="f-voice">
+              <span>
+                <span class="switch-title">음성 피드백</span>
+                <span class="hint">세트 중에 “무릎을 더 굽혀 주세요”처럼 소리로 알려 줘요.</span>
+              </span>
+              <input id="f-voice" name="voiceFeedback" type="checkbox" class="switch" role="switch">
+            </label>
+          </fieldset>
+        </div>
+        <aside class="preview-col spatial-panel" aria-labelledby="device-preview-title">
+          <h2 class="preview-title" id="device-preview-title">자세 코치 시작 설정</h2>
+          <ul class="preview-list hairline-list">
+            <li><span>카메라</span><span id="pv-camera"></span></li>
+            <li><span>음성 피드백</span><span id="pv-voice"></span></li>
+          </ul>
+          <p class="preview-note">자세 코치를 열 때 이 값으로 시작해요.</p>
+        </aside>
+      </section>
+    </form>
+  </main>
+
+  <div id="baro-footer-host"></div>
+</div>
+</body>
+</html>
+

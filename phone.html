@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#DCE5F8">
+  <title>폰 카메라 · SOMA.</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/phone.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script type="module" src="js/phone.js"></script>
+</head>
+<body class="phone-body">
+  <main class="phone-main">
+    <header class="phone-head">
+      <span class="baro-brand">SOMA<span class="baro-brand-dot" aria-hidden="true">.</span> <span class="phone-head-sub">폰 카메라</span></span>
+      <span id="room-label" class="phone-room-label tabular"></span>
+    </header>
+    <h1 id="status" class="phone-status" role="status" aria-live="polite">방 번호를 입력해 주세요</h1>
+
+    <form id="room-form" class="room-form field spatial-panel" novalidate>
+      <label for="room">노트북 화면의 방 번호 6자리</label>
+      <div class="room-entry">
+        <input id="room" name="room" type="text" maxlength="6" pattern="[A-Za-z0-9]{6}" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="room-hint" inputmode="text">
+        <button class="btn-primary" type="submit">연결</button>
+      </div>
+      <p id="room-hint" class="hint">노트북의 운동 화면에서 폰 카메라를 고르면 보이는 영문·숫자예요.</p>
+    </form>
+
+    <section id="camera-panel" class="camera-panel" hidden aria-label="카메라 안내">
+      <div id="guide" class="phone-guide" aria-live="polite" aria-atomic="true">
+        <span id="guide-arrow" class="guide-arrow" aria-hidden="true" hidden></span>
+        <p id="guide-text" class="guide-text">폰을 옆에 세워 주세요</p>
+      </div>
+      <p id="guide-stand" class="guide-stand" aria-live="polite"></p>
+
+      <section id="level" class="level" aria-label="휴대폰 수평계" data-good="false">
+        <div class="level-dial" aria-hidden="true"><span class="level-cross"></span><span id="level-bubble"></span></div>
+        <div class="level-readings tabular"><span>좌우 <b id="roll">—</b>°</span><span>앞뒤 <b id="pitch">—</b>°</span></div>
+        <p id="level-note" class="level-note">센서 기다리는 중</p>
+        <button id="clear-place" class="btn-ghost level-clear" type="button">자리 기억 지우기</button>
+      </section>
+
+      <div class="camera-row">
+        <video id="preview" autoplay muted playsinline aria-label="후면 카메라 미리보기"></video>
+        <div class="camera-controls">
+          <p id="lens-label" class="lens-label">후면 카메라</p>
+          <button id="switch-lens" class="btn-secondary" type="button" disabled>렌즈 바꾸기</button>
+        </div>
+      </div>
+
+      <div id="link-actions" class="link-actions">
+        <button id="relink" class="btn-secondary" type="button">연결 끊고 다시 잇기</button>
+        <button id="change-room" class="btn-secondary" type="button">방 번호 바꾸기</button>
+      </div>
+    </section>
+
+    <button id="retry" class="btn-secondary phone-retry" type="button" hidden>다시 시도</button>
+    <p id="notice" class="phone-notice" role="status"></p>
+    <noscript>카메라를 연결하려면 JavaScript를 켜 주세요.</noscript>
+  </main>
+</body>
+</html>

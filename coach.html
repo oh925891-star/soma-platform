@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#DCE5F8">
+  <link rel="icon" href="data:,">
+  <title>자세 코치 · SOMA.</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/coach.css">
+  <script type="importmap">
+    {"imports":{
+      "three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+      "gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm"
+    }}
+  </script>
+  <script type="module" src="js/coach.js"></script>
+</head>
+<body class="coach-page" data-state="loading">
+  <div id="baro-header-host"></div>
+  <main id="studio-app" class="coach studio-app" data-feedback="guide" data-camera-layout="landscape">
+    <div id="stage" class="stage studio-stage">
+      <section class="hud-panel soma-specular" data-specular aria-labelledby="exercise-title">
+        <div class="hud-head">
+          <div class="hud-eyebrow-row">
+            <span class="set-pill"><span class="set-pill-dot" aria-hidden="true"></span><span id="mode"></span></span>
+            <span id="view" class="view-tag"></span>
+          </div>
+          <h1 id="exercise-title" class="hud-title"></h1>
+        </div>
+
+        <div class="rep-block">
+          <div class="rep-top-row">
+            <div class="rep-value-wrap tabular" aria-live="polite"><strong id="count" class="rep-number">0</strong><span class="rep-goal">/ <span id="goal"></span><span class="visually-hidden">회</span></span></div>
+            <span id="rep-status-chip" class="rep-status-chip">자세 추적</span>
+          </div>
+          <div id="dots" class="rep-dots" aria-hidden="true"></div>
+        </div>
+
+        <div id="range-meter" class="gauge-card" role="meter" aria-label="동작 목표 범위" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="준비 자세, 0%">
+          <div class="gauge-top">
+            <span id="metric" class="gauge-label"></span>
+            <span id="gauge-pct" class="gauge-pct tabular">0%</span>
+          </div>
+          <div id="gauge-body" class="gauge-body" data-direction="down">
+            <div id="gauge-track" class="gauge-track" data-direction="down">
+              <div class="gauge-ticks"><span></span><span></span><span></span></div>
+              <div class="gauge-zone"></div>
+              <div id="depth-fill" class="gauge-fill"></div>
+              <div id="gauge-marker" class="gauge-marker"></div>
+            </div>
+            <div class="gauge-scale">
+              <div class="gauge-scale-item">
+                <span class="gauge-scale-title">시작</span>
+                <span id="gauge-start-desc" class="gauge-scale-desc"></span>
+              </div>
+              <div class="gauge-live-angle">
+                <span class="gauge-angle-caption">핵심 관절 각도</span>
+                <strong id="angle" class="gauge-angle-value tabular">—°</strong>
+                <span id="target" class="gauge-angle-target tabular"></span>
+              </div>
+              <div class="gauge-scale-item is-target">
+                <span class="gauge-scale-title">목표 구간</span>
+                <span id="gauge-target-desc" class="gauge-scale-desc"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <button id="pause" class="studio-btn is-primary" type="button" aria-label="일시정지" disabled>
+            <svg id="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <svg id="play-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="m8 5 11 7-11 7Z"/></svg>
+            <span id="pause-label">일시정지</span>
+          </button>
+          <div class="more-wrap">
+            <button id="more" class="studio-btn more-button" type="button" aria-label="더보기" aria-haspopup="menu" aria-expanded="false" aria-controls="more-menu" commandfor="more-menu" command="toggle-popover">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
+            </button>
+            <div id="more-menu" class="more-menu" popover="auto">
+              <div class="more-menu-list" focusgroup="menu nomemory" aria-labelledby="more">
+                <button id="recalibrate" type="button" disabled>다시 보정</button>
+                <button id="rotate-phone" type="button" hidden>화면 돌리기</button>
+                <button id="persp-toggle" type="button" role="menuitemcheckbox" aria-checked="true" hidden>원근 보정</button>
+                <button id="voice-toggle" type="button" role="menuitemcheckbox" aria-checked="true">음성 안내</button>
+                <button id="menu-reference" type="button">기준 동작 보기</button>
+                <hr aria-hidden="true">
+                <a id="setup" href="workout.html">준비로 돌아가기</a>
+                <button id="finish" type="button" disabled>세트 마치기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feed camera-panel" aria-label="자세 측정">
+        <div class="camera-frame">
+          <video id="video" class="camera-video" playsinline muted preload="auto"></video>
+          <canvas id="rotated" class="camera-video" role="img" hidden aria-label="휴대폰 영상"></canvas>
+          <canvas id="ar" class="ar-canvas" aria-hidden="true"></canvas>
+          <div class="camera-tint" aria-hidden="true"></div>
+
+          <div class="camera-top-bar">
+            <span class="camera-pill"><span class="camera-pill-dot" aria-hidden="true"></span><span id="phase-pill">준비 자세</span></span>
+            <span id="angle-pill" class="camera-pill camera-angle-pill tabular">—°</span>
+          </div>
+
+          <div id="feedback-bar-slot" class="feedback-bar-slot" hidden></div>
+          <div id="countdown" class="tabular" aria-live="assertive" hidden></div>
+          <div id="paused-message" class="pause-message" role="status" hidden><b>잠시 쉬어가세요</b><span>준비되면 이어서 해요</span></div>
+          <div id="warning" class="toast" role="status" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5m0 3h.01M10.3 4.6 2.8 17.5A1.7 1.7 0 0 0 4.3 20h15.4a1.7 1.7 0 0 0 1.5-2.5L13.7 4.6a2 2 0 0 0-3.4 0Z"/></svg>
+            <span>어깨부터 발끝까지 화면에 들어오게 해 주세요</span>
+          </div>
+
+          <div id="panel" class="center-panel soma-glass-card soma-specular" data-specular>
+            <p class="eyebrow">
+              <span class="eyebrow-emblem" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="7" r="3" fill="#ffffff" />
+                  <circle cx="7.5" cy="15.5" r="3" fill="#ffffff" fill-opacity="0.88" />
+                  <circle cx="16.5" cy="15.5" r="3" fill="#ffffff" fill-opacity="0.88" />
+                </svg>
+              </span>
+              <span>SOMA · LIVE STUDIO</span>
+            </p>
+            <h2 id="notice" role="status">영상을 준비하고 있어요</h2>
+            <p id="hint"></p>
+            <div class="soma-cta-halo"><button class="btn-primary" id="start" type="button" hidden>세트 시작</button></div>
+            <input type="file" id="file" accept="video/*" aria-label="운동 영상 파일" hidden>
+            <div class="panel-links">
+              <a class="btn-link" id="fallback" hidden>시연 영상으로 체험하기</a>
+              <button class="btn-link" id="welcome-file" type="button" hidden>영상 파일 올리기</button>
+              <a class="btn-link" id="panel-setup" href="workout.html">세트 준비로</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reference-control">
+          <button id="reference-toggle" class="reference-toggle" type="button" role="switch" aria-checked="false" aria-controls="reference-window"><span class="switch-track" aria-hidden="true"><span></span></span>기준 동작</button>
+          <figure id="reference-window" hidden>
+            <img alt="">
+            <figcaption>기준 동작 <span id="reference-view"></span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <aside class="coach3d-panel studio" aria-label="3D 근육 코치">
+        <div id="model" class="coach3d-viewport"></div>
+        <p id="model-status" role="status">3D 동작 불러오는 중</p>
+        <div class="coach3d-tint" aria-hidden="true"></div>
+        <div class="coach3d-head">
+          <span class="coach3d-mode-pill"><span class="coach3d-mode-dot" aria-hidden="true"></span><span id="coach3d-mode-label">3D 자세 가이드</span></span>
+          <div class="coach3d-orbit-controls" role="group" aria-label="3D 코치 시점 조작">
+            <button id="orbit-left" class="orbit-btn" type="button" aria-label="3D 모델 왼쪽으로 회전" disabled>↺</button>
+            <button id="reset-view" class="orbit-btn" type="button" aria-label="3D 모델 정면, 기본 시점 복귀" hidden>정면</button>
+            <button id="orbit-right" class="orbit-btn" type="button" aria-label="3D 모델 오른쪽으로 회전" disabled>↻</button>
+          </div>
+        </div>
+        <div class="coach3d-foot"><div id="muscles" class="muscle-badge-group" role="group" aria-label="활성 타깃 근육"></div></div>
+      </aside>
+    </div>
+  </main>
+  <div id="baro-footer-host"></div>
+  <dialog class="baro-dialog" id="confirm" aria-labelledby="confirm-title" aria-describedby="question">
+    <h2 class="baro-dialog-title" id="confirm-title"></h2><p id="question"></p>
+    <div><button class="btn-secondary" id="cancel" type="button" autofocus>계속하기</button><button class="btn-ghost" id="accept" type="button"></button></div>
+  </dialog>
+  <dialog class="baro-dialog" id="complete" closedby="none" aria-labelledby="result-title" aria-describedby="result">
+    <h2 class="baro-dialog-title" id="result-title"></h2>
+    <p id="result"></p>
+    <a class="btn-primary" id="report-link" autofocus>세트 리포트 보기</a>
+    <button class="btn-secondary" id="again" type="button">한 세트 더</button>
+    <a class="btn-link" href="index.html">홈으로</a>
+  </dialog>
+</body>
+</html>

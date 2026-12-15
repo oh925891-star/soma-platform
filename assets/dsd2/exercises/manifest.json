@@ -1,0 +1,208 @@
+{
+  "attribution": "© Gym visual — https://gymvisual.com/",
+  "termsUrl": "https://gymvisual.com/content/3-terms-and-conditions-of-use",
+  "sourceRepo": "https://github.com/hasaneyldrm/exercises-dataset",
+  "usageNotice": "Local non-commercial classroom demonstration only. Excluded from git/deployment.",
+  "items": {
+    "incline-pushup": {
+      "id": "0493",
+      "name": "incline push-up",
+      "region": "chest",
+      "file": "/assets/exercises/0493-incline-pushup.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 113625,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "pushup": {
+      "id": "0662",
+      "name": "push-up",
+      "region": "chest",
+      "file": "/assets/exercises/0662-pushup.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 87535,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "dynamic-chest-stretch": {
+      "id": "1167",
+      "name": "dynamic chest stretch (male)",
+      "region": "chest",
+      "file": "/assets/exercises/1167-dynamic-chest-stretch.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 69828,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "lateral-raise": {
+      "id": "0334",
+      "name": "dumbbell lateral raise",
+      "region": "shoulders",
+      "file": "/assets/exercises/0334-lateral-raise.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 87645,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "shoulder-stretch": {
+      "id": "1271",
+      "name": "chest and front of shoulder stretch",
+      "region": "shoulders",
+      "file": "/assets/exercises/1271-shoulder-stretch.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 83211,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "biceps-curl": {
+      "id": "0285",
+      "name": "dumbbell alternate biceps curl",
+      "region": "biceps",
+      "file": "/assets/exercises/0285-biceps-curl.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 77451,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "standing-close-grip-row": {
+      "id": "3158",
+      "name": "bodyweight standing close-grip row",
+      "region": "biceps",
+      "file": "/assets/exercises/3158-standing-close-grip-row.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 72744,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "bench-dip": {
+      "id": "0129",
+      "name": "bench dip (knees bent)",
+      "region": "triceps",
+      "file": "/assets/exercises/0129-bench-dip.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 85074,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "diamond-pushup": {
+      "id": "0283",
+      "name": "diamond push-up",
+      "region": "triceps",
+      "file": "/assets/exercises/0283-diamond-pushup.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 98447,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "dead-bug": {
+      "id": "0276",
+      "name": "dead bug",
+      "region": "abs",
+      "file": "/assets/exercises/0276-dead-bug.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 74568,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "front-plank": {
+      "id": "0464",
+      "name": "front plank with twist",
+      "region": "abs",
+      "file": "/assets/exercises/0464-front-plank.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 73218,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "back-extension": {
+      "id": "0489",
+      "name": "hyperextension",
+      "region": "back",
+      "file": "/assets/exercises/0489-back-extension.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 81966,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "standing-row": {
+      "id": "3166",
+      "name": "bodyweight standing row",
+      "region": "back",
+      "file": "/assets/exercises/3166-standing-row.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 80716,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "good-morning": {
+      "id": "0044",
+      "name": "barbell good morning",
+      "region": "hamstrings",
+      "file": "/assets/exercises/0044-good-morning.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 85825,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "lateral-lunge": {
+      "id": "1410",
+      "name": "barbell lateral lunge",
+      "region": "glutes",
+      "file": "/assets/exercises/1410-lateral-lunge.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 93045,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "forward-lunge": {
+      "id": "3470",
+      "name": "forward lunge (male)",
+      "region": "quads",
+      "file": "/assets/exercises/3470-forward-lunge.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 164646,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "glute-bridge": {
+      "id": "3013",
+      "name": "low glute bridge on floor",
+      "region": "glutes",
+      "file": "/assets/exercises/3013-glute-bridge.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 86092,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "squat-reach": {
+      "id": "1685",
+      "name": "squat to overhead reach",
+      "region": "quads",
+      "file": "/assets/exercises/1685-squat-reach.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 55394,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "jumping-jack": {
+      "id": "3224",
+      "name": "jack jump (male)",
+      "region": "calves",
+      "file": "/assets/exercises/3224-jumping-jack.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 132797,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    },
+    "standing-calf-raise": {
+      "id": "1373",
+      "name": "bodyweight standing calf raise",
+      "region": "calves",
+      "file": "/assets/exercises/1373-standing-calf-raise.gif",
+      "width": 180,
+      "height": 180,
+      "bytes": 62166,
+      "attribution": "© Gym visual — https://gymvisual.com/"
+    }
+  }
+}

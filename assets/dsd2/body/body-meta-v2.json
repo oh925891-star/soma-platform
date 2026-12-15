@@ -1,0 +1,863 @@
+{
+  "version": 2,
+  "sources": {
+    "skin": "MakeHuman/MPFB2 via naver/anny (CC0 1.0)",
+    "muscles": "Z-Anatomy Sirwan (CC BY-SA 4.0)"
+  },
+  "morphKeys": [
+    "female",
+    "age",
+    "height",
+    "fat",
+    "muscle",
+    "breast",
+    "fatLow",
+    "femaleFat",
+    "femaleFatLow",
+    "heightLow",
+    "femaleHeight",
+    "femaleHeightLow"
+  ],
+  "nSkinVerts": 13348,
+  "nSkinTris": 26692,
+  "totalMuscleTris": 34540,
+  "skinMorphScales": {
+    "female": 0.000004562517090261694,
+    "age": 0.0000012100476351414187,
+    "height": 0.000016588336268069997,
+    "fat": 0.0000014343383027597324,
+    "muscle": 0.000001042206981606397,
+    "breast": 1e-7,
+    "fatLow": 0.0000015808857873213226,
+    "femaleFat": 0.0000013672555971699076,
+    "femaleFatLow": 0.0000021119986092968565,
+    "heightLow": 1e-7,
+    "femaleHeight": 1e-7,
+    "femaleHeightLow": 1e-7
+  },
+  "neutralHeightM": 1.9087,
+  "heightRange": {
+    "maleMin": 1.3639,
+    "maleBase": 1.9087,
+    "maleMax": 2.4535,
+    "femaleMin": 1.2229,
+    "femaleBase": 1.7675,
+    "femaleMax": 2.3122
+  },
+  "calibrationSamples": [
+    {
+      "gender": 0,
+      "fat": -0.5,
+      "heightM": 1.9087,
+      "massKg": 73.87,
+      "bmi": 20.28
+    },
+    {
+      "gender": 0,
+      "fat": -0.25,
+      "heightM": 1.9087,
+      "massKg": 77.26,
+      "bmi": 21.21
+    },
+    {
+      "gender": 0,
+      "fat": 0,
+      "heightM": 1.9087,
+      "massKg": 80.76,
+      "bmi": 22.17
+    },
+    {
+      "gender": 0,
+      "fat": 0.25,
+      "heightM": 1.9087,
+      "massKg": 84.29,
+      "bmi": 23.14
+    },
+    {
+      "gender": 0,
+      "fat": 0.5,
+      "heightM": 1.9087,
+      "massKg": 87.95,
+      "bmi": 24.14
+    },
+    {
+      "gender": 0,
+      "fat": 1,
+      "heightM": 1.9087,
+      "massKg": 95.63,
+      "bmi": 26.25
+    },
+    {
+      "gender": 0,
+      "fat": 1.5,
+      "heightM": 1.9087,
+      "massKg": 103.82,
+      "bmi": 28.5
+    },
+    {
+      "gender": 0,
+      "fat": 2,
+      "heightM": 1.9087,
+      "massKg": 112.5,
+      "bmi": 30.88
+    },
+    {
+      "gender": 0,
+      "fat": 2.5,
+      "heightM": 1.9087,
+      "massKg": 121.69,
+      "bmi": 33.4
+    },
+    {
+      "gender": 0.5,
+      "fat": -0.5,
+      "heightM": 1.8373,
+      "massKg": 62.75,
+      "bmi": 18.59
+    },
+    {
+      "gender": 0.5,
+      "fat": -0.25,
+      "heightM": 1.8373,
+      "massKg": 66.59,
+      "bmi": 19.73
+    },
+    {
+      "gender": 0.5,
+      "fat": 0,
+      "heightM": 1.8373,
+      "massKg": 70.61,
+      "bmi": 20.92
+    },
+    {
+      "gender": 0.5,
+      "fat": 0.25,
+      "heightM": 1.8373,
+      "massKg": 74.26,
+      "bmi": 22
+    },
+    {
+      "gender": 0.5,
+      "fat": 0.5,
+      "heightM": 1.8373,
+      "massKg": 78.02,
+      "bmi": 23.11
+    },
+    {
+      "gender": 0.5,
+      "fat": 1,
+      "heightM": 1.8373,
+      "massKg": 85.87,
+      "bmi": 25.44
+    },
+    {
+      "gender": 0.5,
+      "fat": 1.5,
+      "heightM": 1.8373,
+      "massKg": 94.13,
+      "bmi": 27.88
+    },
+    {
+      "gender": 0.5,
+      "fat": 2,
+      "heightM": 1.8373,
+      "massKg": 102.81,
+      "bmi": 30.45
+    },
+    {
+      "gender": 0.5,
+      "fat": 2.5,
+      "heightM": 1.8373,
+      "massKg": 111.89,
+      "bmi": 33.14
+    },
+    {
+      "gender": 1,
+      "fat": -0.5,
+      "heightM": 1.7675,
+      "massKg": 53.26,
+      "bmi": 17.05
+    },
+    {
+      "gender": 1,
+      "fat": -0.25,
+      "heightM": 1.7675,
+      "massKg": 57.52,
+      "bmi": 18.41
+    },
+    {
+      "gender": 1,
+      "fat": 0,
+      "heightM": 1.7675,
+      "massKg": 62.07,
+      "bmi": 19.87
+    },
+    {
+      "gender": 1,
+      "fat": 0.25,
+      "heightM": 1.7675,
+      "massKg": 65.99,
+      "bmi": 21.12
+    },
+    {
+      "gender": 1,
+      "fat": 0.5,
+      "heightM": 1.7675,
+      "massKg": 70.04,
+      "bmi": 22.42
+    },
+    {
+      "gender": 1,
+      "fat": 1,
+      "heightM": 1.7675,
+      "massKg": 78.56,
+      "bmi": 25.15
+    },
+    {
+      "gender": 1,
+      "fat": 1.5,
+      "heightM": 1.7675,
+      "massKg": 87.6,
+      "bmi": 28.04
+    },
+    {
+      "gender": 1,
+      "fat": 2,
+      "heightM": 1.7675,
+      "massKg": 97.18,
+      "bmi": 31.11
+    },
+    {
+      "gender": 1,
+      "fat": 2.5,
+      "heightM": 1.7675,
+      "massKg": 107.27,
+      "bmi": 34.34
+    }
+  ],
+  "hotspotBindings": {
+    "chest": 8466,
+    "shoulders": 1450,
+    "biceps": 1425,
+    "triceps": 8374,
+    "abs": 4138,
+    "back": 10474,
+    "glutes": 10827,
+    "quads": 11122,
+    "hamstrings": 11133,
+    "calves": 11303
+  },
+  "muscles": {
+    "chest": {
+      "nVerts": 2002,
+      "nTris": 3996,
+      "nHeads": 6,
+      "morphScales": {
+        "female": 0.0000035061598886425704,
+        "age": 0.000001202921330319731,
+        "height": 0.00001469476627451836,
+        "fat": 5.21320121468302e-7,
+        "muscle": 8.478194650922683e-7,
+        "breast": 1e-7,
+        "fatLow": 4.4041203168843055e-7,
+        "femaleFat": 5.174774223465142e-7,
+        "femaleFatLow": 6.796996505619971e-7,
+        "heightLow": 1e-7,
+        "femaleHeight": 1e-7,
+        "femaleHeightLow": 1e-7
+      },
+      "centroid": [
+        0,
+        1.428,
+        0.0515
+      ],
+      "bbox": {
+        "min": [
+          -0.2124,
+          1.2968,
+          -0.0206
+        ],
+        "max": [
+          0.2124,
+          1.5399,
+          0.0984
+        ]
+      }
+    },
+    "shoulders": {
+      "nVerts": 1800,
+      "nTris": 3592,
+      "nHeads": 6,
+      "morphScales": {
+        "female": 0.000004396703551222062,
+        "age": 6.930449603338481e-7,
+        "height": 0.000014828886266597965,
+        "fat": 3.193087466902996e-7,
+        "muscle": 2.658921623498962e-7,
+        "breast": 1e-7,
+        "fatLow": 3.0973934968611764e-7,
+        "femaleFat": 3.166000057590271e-7,
+        "femaleFatLow": 5.421793837344223e-7,
+        "heightLow": 1e-7,
+        "femaleHeight": 1e-7,
+        "femaleHeightLow": 1e-7
+      },
+      "centroid": [
+        0.0002,
+        1.5345,
+        -0.014
+      ],
+      "bbox": {
+        "min": [
+          -0.2891,
+          1.4638,
+          -0.0839
+        ],
+        "max": [
+          0.2891,
+          1.5796,
+          0.0378
+        ]
+      }
+    },
+    "biceps": {
+      "nVerts": 1394,
+      "nTris": 2796,
+      "nHeads": 4,
+      "morphScales": {
+        "female": 0.000003914562030192608,
+        "age": 7.067355801539751e-7,
+        "height": 0.000014449023934384766,
+        "fat": 2.642577175951538e-7,
+        "muscle": 1.9395385677861153e-7,
+        "breast": 1e-7,
+        "fatLow": 3.187540339377544e-7,
+        "femaleFat": 1.847352053550353e-7,
+        "femaleFatLow": 3.694707336375964e-7,
+        "heightLow": 1e-7,
+        "femaleHeight": 1e-7,
+        "femaleHeightLow": 1e-7
+      },
+      "centroid": [
+        0,
+        1.4481,
+        0.0181
+      ],
+      "bbox": {
+        "min": [
+          -0.4204,
+          1.2999,
+          -0.022
+        ],
+        "max": [
+          0.4204,
+          1.5683,
+          0.0407
+        ]
+      }
+    },
+    "triceps": {
+      "nVerts": 1510,
+      "nTris": 2996,
+      "nHeads": 6,
+      "morphScales": {
+        "female": 0.000004385715736260502,
+        "age": 0.0000010432997875627784,
+        "height": 0.000014445933847138623,
+        "fat": 6.180244606214187e-7,
+        "muscle": 2.3024590242336827e-7,
+        "breast": 1e-7,
+        "fatLow": 3.2237819097271443e-7,
+        "femaleFat": 3.071413859038707e-7,
+        "femaleFatLow": 3.8939253068328246e-7,
+        "heightLow": 1e-7,
+        "femaleHeight": 1e-7,
+        "femaleHeightLow": 1e-7
+      },
+      "centroid": [
+        -0.0001,
+        1.4199,
+        -0.0196
+      ],
+      "bbox": {
+        "min": [
+          -0.388,
+          1.3132,
+          -0.0554
+        ],
+        "max": [
+          0.388,
+          1.5404,
+          0.0103
+        ]
+      }
+    },
+    "abs": {
+      "nVerts": 2102,
+      "nTris": 4196,
+      "nHeads": 4,
+      "morphScales": {
+        "female": 0.0000035032884223244557,
+        "age": 8.176926250897103e-7,
+        "height": 0.00001379259344939546,
+        "fat": 9.259164272024691e-7,
+        "muscle": 0.0000011552129438799743,
+        "breast": 1e-7,
+        "fatLow": 6.100834410604556e-7,
+        "femaleFat": 6.209078800770018e-7,
+        "femaleFatLow": 7.030648453854617e-7,
+        "heightLow": 1e-7,
+        "femaleHeight": 1e-7,
+        "femaleHeightLow": 1e-7
+      },
+      "centroid": [
+        0,
+        1.2221,
+        0.0611
+      ],
+      "bbox": {
+        "min": [
+          -0.143,
+          0.9756,
+          -0.0563
+        ],
+        "max": [
+          0.143,
+          1.4022,
+          0.0944
+        ]
+      }
+    },
+    "back": {
+      "nVerts": 2098,
+      "nTris": 4188,
+      "nHeads": 12,
+      "morphScales": {
+        "female": 0.000004034201366556547,
+        "age": 8.420187218753869e-7,
+        "height": 0.000015211022969625312,
+        "fat": 6.545084674497516e-7,
+        "muscle": 8.910257837226287e-7,
+        "breast": 1e-7,
+        "fatLow": 6.117384371367576e-7,
+        "femaleFat": 6.209581956000263e-7,
+        "femaleFatLow": 6.269456135641001e-7,
+        "heightLow": 1e-7,
+        "femaleHeight": 1e-7,
+        "femaleHeightLow": 1e-7
+      },
+      "centroid": [
+        0,
+        1.4678,
+        -0.0769
+      ],
+      "bbox": {
+        "min": [
+          -0.1903,
+          1.0631,
+          -0.1219
+        ],
+        "max": [
+          0.1903,
+          1.6609,
+          0.0004
+        ]
+      }
+    },
+    "glutes": {
+      "nVerts": 1602,
+      "nTris": 3196,
+      "nHeads": 4,
+      "morphScales": {
+        "female": 0.000003883407833641277,
+        "age": 7.331361828767565e-7,
+        "height": 0.00001159322349735855,
+        "fat": 9.060893951084166e-7,
+        "muscle": 0.00000121247835886328,
+        "breast": 1e-7,
+        "fatLow": 4.5931506450355304e-7,
+        "femaleFat": 5.062006657964683e-7,
+        "femaleFatLow": 6.786615509724092e-7,
+        "heightLow": 1e-7,
+        "femaleHeight": 1e-7,
+        "femaleHeightLow": 1e-7
+      },
+      "centroid": [
+        0.0002,
+        1.0226,
+        -0.049
+      ],
+      "bbox": {
+        "min": [
+          -0.1387,
+          0.8546,
+          -0.1246
+        ],
+        "max": [
+          0.1384,
+          1.1236,
+          0.0097
+        ]
+      }
+    },
+    "quads": {
+      "nVerts": 1984,
+      "nTris": 3992,
+      "nHeads": 8,
+      "morphScales": {
+        "female": 0.000004064861582031618,
+        "age": 2.430961407157272e-7,
+        "height": 0.00001008866423014672,
+        "fat": 8.532204150727371e-7,
+        "muscle": 5.531727895233107e-7,
+        "breast": 1e-7,
+        "fatLow": 6.919026071502585e-7,
+        "femaleFat": 3.507924305964142e-7,
+        "femaleFatLow": 9.01392358055192e-7,
+        "heightLow": 1e-7,
+        "femaleHeight": 1e-7,
+        "femaleHeightLow": 1e-7
+      },
+      "centroid": [
+        0,
+        0.6889,
+        0.0045
+      ],
+      "bbox": {
+        "min": [
+          -0.2048,
+          0.4276,
+          -0.0503
+        ],
+        "max": [
+          0.2048,
+          1.0047,
+          0.0512
+        ]
+      }
+    },
+    "hamstrings": {
+      "nVerts": 1392,
+      "nTris": 2792,
+      "nHeads": 8,
+      "morphScales": {
+        "female": 0.000004352357493380242,
+        "age": 1.8858684085352587e-7,
+        "height": 0.000009598323889332704,
+        "fat": 2.345666028725227e-7,
+        "muscle": 4.291695946905427e-7,
+        "breast": 1e-7,
+        "fatLow": 3.8394261360232585e-7,
+        "femaleFat": 2.893682471297881e-7,
+        "femaleFatLow": 4.608179797803491e-7,
+        "heightLow": 1e-7,
+        "femaleHeight": 1e-7,
+        "femaleHeightLow": 1e-7
+      },
+      "centroid": [
+        0,
+        0.6596,
+        -0.0504
+      ],
+      "bbox": {
+        "min": [
+          -0.2158,
+          0.4038,
+          -0.0835
+        ],
+        "max": [
+          0.2158,
+          0.909,
+          -0.008
+        ]
+      }
+    },
+    "calves": {
+      "nVerts": 1386,
+      "nTris": 2796,
+      "nHeads": 6,
+      "morphScales": {
+        "female": 0.000002364026864501049,
+        "age": 3.539189425472145e-7,
+        "height": 0.000005592793569735292,
+        "fat": 1.7477684319868094e-7,
+        "muscle": 3.600374591139533e-7,
+        "breast": 1e-7,
+        "fatLow": 2.7824167943530583e-7,
+        "femaleFat": 1.5929468826320911e-7,
+        "femaleFatLow": 3.7032687501047494e-7,
+        "heightLow": 1e-7,
+        "femaleHeight": 1e-7,
+        "femaleHeightLow": 1e-7
+      },
+      "centroid": [
+        -0.0001,
+        0.396,
+        -0.062
+      ],
+      "bbox": {
+        "min": [
+          -0.239,
+          0.1368,
+          -0.1011
+        ],
+        "max": [
+          0.239,
+          0.5707,
+          -0.0054
+        ]
+      }
+    }
+  },
+  "offsets": {
+    "skinBasePos": {
+      "byteOffset": 0,
+      "byteLength": 160176
+    },
+    "skinIndices": {
+      "byteOffset": 160176,
+      "byteLength": 160152
+    },
+    "skinMorphs": {
+      "byteOffset": 320328,
+      "byteLength": 961056
+    },
+    "m_chest_pos": {
+      "byteOffset": 1281384,
+      "byteLength": 24024
+    },
+    "m_chest_idx": {
+      "byteOffset": 1305408,
+      "byteLength": 23976
+    },
+    "m_chest_morph": {
+      "byteOffset": 1329384,
+      "byteLength": 144144
+    },
+    "m_chest_cav": {
+      "byteOffset": 1473528,
+      "byteLength": 2002
+    },
+    "m_shoulders_pos": {
+      "byteOffset": 1475532,
+      "byteLength": 21600
+    },
+    "m_shoulders_idx": {
+      "byteOffset": 1497132,
+      "byteLength": 21552
+    },
+    "m_shoulders_morph": {
+      "byteOffset": 1518684,
+      "byteLength": 129600
+    },
+    "m_shoulders_cav": {
+      "byteOffset": 1648284,
+      "byteLength": 1800
+    },
+    "m_biceps_pos": {
+      "byteOffset": 1650084,
+      "byteLength": 16728
+    },
+    "m_biceps_idx": {
+      "byteOffset": 1666812,
+      "byteLength": 16776
+    },
+    "m_biceps_morph": {
+      "byteOffset": 1683588,
+      "byteLength": 100368
+    },
+    "m_biceps_cav": {
+      "byteOffset": 1783956,
+      "byteLength": 1394
+    },
+    "m_triceps_pos": {
+      "byteOffset": 1785352,
+      "byteLength": 18120
+    },
+    "m_triceps_idx": {
+      "byteOffset": 1803472,
+      "byteLength": 17976
+    },
+    "m_triceps_morph": {
+      "byteOffset": 1821448,
+      "byteLength": 108720
+    },
+    "m_triceps_cav": {
+      "byteOffset": 1930168,
+      "byteLength": 1510
+    },
+    "m_abs_pos": {
+      "byteOffset": 1931680,
+      "byteLength": 25224
+    },
+    "m_abs_idx": {
+      "byteOffset": 1956904,
+      "byteLength": 25176
+    },
+    "m_abs_morph": {
+      "byteOffset": 1982080,
+      "byteLength": 151344
+    },
+    "m_abs_cav": {
+      "byteOffset": 2133424,
+      "byteLength": 2102
+    },
+    "m_back_pos": {
+      "byteOffset": 2135528,
+      "byteLength": 25176
+    },
+    "m_back_idx": {
+      "byteOffset": 2160704,
+      "byteLength": 25128
+    },
+    "m_back_morph": {
+      "byteOffset": 2185832,
+      "byteLength": 151056
+    },
+    "m_back_cav": {
+      "byteOffset": 2336888,
+      "byteLength": 2098
+    },
+    "m_glutes_pos": {
+      "byteOffset": 2338988,
+      "byteLength": 19224
+    },
+    "m_glutes_idx": {
+      "byteOffset": 2358212,
+      "byteLength": 19176
+    },
+    "m_glutes_morph": {
+      "byteOffset": 2377388,
+      "byteLength": 115344
+    },
+    "m_glutes_cav": {
+      "byteOffset": 2492732,
+      "byteLength": 1602
+    },
+    "m_quads_pos": {
+      "byteOffset": 2494336,
+      "byteLength": 23808
+    },
+    "m_quads_idx": {
+      "byteOffset": 2518144,
+      "byteLength": 23952
+    },
+    "m_quads_morph": {
+      "byteOffset": 2542096,
+      "byteLength": 142848
+    },
+    "m_quads_cav": {
+      "byteOffset": 2684944,
+      "byteLength": 1984
+    },
+    "m_hamstrings_pos": {
+      "byteOffset": 2686928,
+      "byteLength": 16704
+    },
+    "m_hamstrings_idx": {
+      "byteOffset": 2703632,
+      "byteLength": 16752
+    },
+    "m_hamstrings_morph": {
+      "byteOffset": 2720384,
+      "byteLength": 100224
+    },
+    "m_hamstrings_cav": {
+      "byteOffset": 2820608,
+      "byteLength": 1392
+    },
+    "m_calves_pos": {
+      "byteOffset": 2822000,
+      "byteLength": 16632
+    },
+    "m_calves_idx": {
+      "byteOffset": 2838632,
+      "byteLength": 16776
+    },
+    "m_calves_morph": {
+      "byteOffset": 2855408,
+      "byteLength": 99792
+    },
+    "m_calves_cav": {
+      "byteOffset": 2955200,
+      "byteLength": 1386
+    }
+  },
+  "protrusionAudit": {
+    "neutral_base": {
+      "maxProtrusionMm": 0,
+      "minClearanceMm": 4.208,
+      "intersectingTriangles": 0
+    },
+    "slim_female": {
+      "maxProtrusionMm": 0,
+      "minClearanceMm": 2.649,
+      "intersectingTriangles": 0
+    },
+    "slim_male": {
+      "maxProtrusionMm": 0,
+      "minClearanceMm": 3.269,
+      "intersectingTriangles": 0
+    },
+    "default_female": {
+      "maxProtrusionMm": 0,
+      "minClearanceMm": 4.267,
+      "intersectingTriangles": 0
+    },
+    "neutral": {
+      "maxProtrusionMm": 0,
+      "minClearanceMm": 5.198,
+      "intersectingTriangles": 0
+    },
+    "fit_male": {
+      "maxProtrusionMm": 0,
+      "minClearanceMm": 3.624,
+      "intersectingTriangles": 0
+    },
+    "heavy_male": {
+      "maxProtrusionMm": 0,
+      "minClearanceMm": 0.696,
+      "intersectingTriangles": 0
+    },
+    "older_tall_male": {
+      "maxProtrusionMm": 0,
+      "minClearanceMm": 4.256,
+      "intersectingTriangles": 0
+    },
+    "heavy_female": {
+      "maxProtrusionMm": 0,
+      "minClearanceMm": 3.568,
+      "intersectingTriangles": 0
+    },
+    "ui_female_56kg": {
+      "maxProtrusionMm": 0,
+      "minClearanceMm": 4.391,
+      "intersectingTriangles": 0
+    },
+    "ui_fit_male_78kg": {
+      "maxProtrusionMm": 0,
+      "minClearanceMm": 5.377,
+      "intersectingTriangles": 0
+    },
+    "ui_male_115kg": {
+      "maxProtrusionMm": 0,
+      "minClearanceMm": 5.076,
+      "intersectingTriangles": 0
+    },
+    "ui_male_145kg": {
+      "maxProtrusionMm": 0,
+      "minClearanceMm": 5.133,
+      "intersectingTriangles": 0
+    },
+    "ui_female_44kg": {
+      "maxProtrusionMm": 0,
+      "minClearanceMm": 3.378,
+      "intersectingTriangles": 0
+    },
+    "ui_neutral_82kg": {
+      "maxProtrusionMm": 0,
+      "minClearanceMm": 4.029,
+      "intersectingTriangles": 0
+    }
+  }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#DCE5F8">
+  <link rel="icon" href="data:,">
+  <title>운동 리포트 · SOMA.</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/report.css">
+  <script type="module" src="js/report.js"></script>
+</head>
+<body>
+  <div id="baro-header-host"></div>
+  <main class="report">
+    <div class="sessions">
+      <div class="source"><strong id="origin">운동 리포트</strong><a class="btn-link" id="latest" hidden>내 최신 세트</a></div>
+      <nav aria-label="예시 세션" id="examples"><span>예시 보기</span></nav>
+    </div>
+    <section id="empty" hidden>
+      <h1 class="baro-page-title">확인할 운동 기록이 없어요</h1>
+      <a class="btn-primary" href="workout.html">운동 고르기</a>
+    </section>
+    <div class="overview" hidden>
+      <section class="media" aria-label="회차 영상">
+        <video id="replay" muted playsinline controls preload="auto" hidden></video>
+        <div class="no-media" hidden>
+          <img id="reference" alt="">
+          <div><h2 id="media-title">저장된 영상이 없어요</h2><p>측정된 회차별 관절 각도 기록을 아래 차트에서 확인하세요.</p></div>
+        </div>
+      </section>
+      <section class="summary spatial-panel" aria-labelledby="exercise">
+        <h1 class="baro-page-title" id="exercise"></h1>
+        <p class="meta tabular" id="meta"></p>
+        <dl class="tabular">
+          <div><dt>총 횟수</dt><dd id="total"></dd></div>
+          <div><dt>잘한 회차</dt><dd id="good"></dd></div>
+          <div><dt>실수 회차</dt><dd id="fault"></dd></div>
+          <div><dt>판정 보류</dt><dd id="held"></dd></div>
+          <div id="sides-row" hidden><dt>회차별 방향</dt><dd id="sides"></dd></div>
+          <div><dt>주요 실수</dt><dd id="faults"></dd></div>
+        </dl>
+        <div class="task"><h2>다음 과제</h2><p id="task"></p></div>
+        <div class="links">
+          <a class="btn-primary" id="prepare">이 과제로 준비하기</a>
+          <a class="btn-link" href="history.html">전체 기록 보기</a>
+        </div>
+      </section>
+    </div>
+    <section class="timeline spatial-panel" aria-labelledby="metric" hidden>
+      <header>
+        <h2 id="metric"></h2>
+        <span id="target" class="tabular"></span>
+        <p id="detail" class="tabular" aria-live="polite"></p>
+      </header>
+      <div class="plot">
+        <div id="series">
+          <svg id="chart" role="img" aria-labelledby="metric" aria-describedby="detail"></svg>
+          <div id="strip" role="group" aria-label="회차 선택, 좌우 방향키로 이동"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="baro-footer-host"></div>
+</body>
+</html>

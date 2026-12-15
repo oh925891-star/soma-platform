@@ -1,0 +1,349 @@
+/* phone.css — 폰 듀얼 카메라 화면(SOMA. 웜 화이트 라이트). 원본 site/css/phone.css 구조를 라이트 토큰 색으로 옮겼다.
+   카메라 미리보기(#preview)만 #191F28 미디어 바탕을 쓴다. */
+
+[hidden] {
+  display: none !important;
+}
+
+.phone-body {
+  min-height: 100dvh;
+}
+
+.phone-main {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100svh;
+  min-block-size: 100dvh;
+  max-inline-size: 1100px;
+  margin-inline: auto;
+  padding-block-start: max(12px, env(safe-area-inset-top, 0px));
+  padding-block-end: max(32px, env(safe-area-inset-bottom, 0px));
+  padding-inline-start: max(16px, env(safe-area-inset-left, 0px));
+  padding-inline-end: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.phone-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-12);
+  min-height: 48px;
+}
+
+.phone-head .baro-brand {
+  padding-block: 0;
+}
+
+.phone-head-sub {
+  margin-left: var(--sp-8);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.phone-room-label {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.phone-status {
+  margin: var(--sp-8) 0 var(--sp-12);
+  font-size: clamp(28px, 2.5vw, 40px);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+body[data-connected="true"] .phone-status {
+  color: var(--status-ok);
+}
+
+/* 방 번호 입력 */
+.room-form {
+  margin: 8vh auto var(--sp-24);
+  max-inline-size: 540px;
+  inline-size: 100%;
+  gap: var(--sp-12);
+}
+
+.room-form label {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  color: var(--text-primary);
+}
+
+.room-entry {
+  display: flex;
+  gap: var(--sp-12);
+}
+
+.room-entry input {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  padding: 8px 12px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--border-control);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  caret-color: var(--accent-fill);
+  font-family: var(--font-sans);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+
+.room-entry .btn-primary {
+  min-height: 56px;
+  font-size: 18px;
+}
+
+.room-form .hint {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* 카메라 안내 */
+.camera-panel {
+  flex: 1;
+  display: grid;
+  grid-template-rows: minmax(100px, 1fr) auto auto auto auto;
+  gap: var(--sp-12);
+}
+
+.phone-guide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-16);
+  text-align: center;
+  color: var(--text-primary);
+  padding: 4px 0;
+}
+
+.guide-text {
+  font-size: clamp(1.85rem, 1rem + 4.5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+.guide-arrow {
+  font-size: clamp(3rem, 1.5rem + 7vw, 7rem);
+  line-height: 1;
+  flex-shrink: 0;
+  color: var(--accent-ink);
+}
+
+.phone-guide[data-ok="true"],
+.phone-guide[data-ok="true"] .guide-arrow {
+  color: var(--status-ok);
+}
+
+.guide-stand {
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-wrap: balance;
+}
+
+.guide-stand:empty {
+  display: none;
+}
+
+/* 수평계 */
+.level {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  justify-items: start;
+  column-gap: var(--sp-16);
+  row-gap: 4px;
+  padding: var(--sp-12) var(--sp-16);
+  border-radius: var(--radius-media);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.level-dial {
+  grid-row: 1 / 4;
+  position: relative;
+  inline-size: 80px;
+  aspect-ratio: 1;
+  border: 2px solid var(--border-control);
+  border-radius: 50%;
+  background: var(--bg-surface-subtle);
+}
+
+.level-cross::before,
+.level-cross::after {
+  content: "";
+  position: absolute;
+  background: var(--border-control);
+}
+
+.level-cross::before {
+  top: 50%;
+  left: 0;
+  inline-size: 100%;
+  block-size: 1px;
+}
+
+.level-cross::after {
+  left: 50%;
+  top: 0;
+  block-size: 100%;
+  inline-size: 1px;
+}
+
+#level-bubble {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+  background: var(--accent-fill);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(46, 107, 240, 0.2);
+  transform: translate(-50%, -50%);
+}
+
+.level-readings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-16);
+  font-size: clamp(1.125rem, 0.85rem + 1.5vw, 1.5rem);
+  color: var(--text-primary);
+}
+
+.level-readings b {
+  font-weight: 600;
+}
+
+.level-note {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
+.level-clear {
+  min-height: 44px;
+  padding-inline: var(--sp-8);
+  font-size: 15px;
+}
+
+.level[data-good="true"] {
+  border-color: rgba(4, 120, 87, 0.5);
+}
+
+.level[data-good="true"] .level-note,
+.level[data-good="true"] .level-readings {
+  color: var(--status-ok);
+}
+
+.level[data-good="true"] .level-dial {
+  border-color: var(--status-ok);
+}
+
+.level[data-good="true"] #level-bubble {
+  background: var(--status-ok);
+  box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.2);
+}
+
+/* 미리보기·렌즈 */
+.camera-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-16);
+  padding: var(--sp-12);
+  border-radius: var(--radius-media);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+#preview {
+  inline-size: 96px;
+  aspect-ratio: 4 / 3;
+  block-size: auto;
+  object-fit: contain;
+  background: var(--bg-media);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.camera-controls {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-8);
+}
+
+.lens-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.link-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8);
+}
+
+.link-actions .btn-secondary {
+  flex: 1;
+  padding-inline: var(--sp-12);
+  font-size: 15px;
+}
+
+.phone-retry {
+  margin-top: var(--sp-12);
+  align-self: flex-start;
+}
+
+.phone-notice {
+  margin-top: var(--sp-12);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--status-warn);
+}
+
+.phone-notice:empty {
+  display: none;
+}
+
+@media (orientation: landscape) and (min-width: 600px) {
+  .phone-main {
+    padding-block-start: 8px;
+    padding-block-end: 12px;
+  }
+  .phone-status {
+    margin: 4px 0 8px;
+  }
+  .camera-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.48fr);
+    grid-template-rows: 1fr auto auto;
+    align-items: center;
+    gap: var(--sp-8) var(--sp-16);
+  }
+  .phone-guide { grid-column: 1; grid-row: 1; min-block-size: 88px; }
+  .guide-text { font-size: clamp(1.75rem, 1rem + 2.5vw, 3.25rem); }
+  .guide-arrow { font-size: clamp(2.75rem, 1.5rem + 4vw, 5.5rem); }
+  .guide-stand { grid-column: 1; grid-row: 2; }
+  .camera-row { grid-column: 1; grid-row: 3; padding: var(--sp-8); }
+  #preview { inline-size: 80px; }
+  .level { grid-column: 2; grid-row: 1 / 3; align-self: stretch; align-content: center; }
+  .link-actions { grid-column: 2; grid-row: 3; }
+}
